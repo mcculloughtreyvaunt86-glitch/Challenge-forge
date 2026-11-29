@@ -1,16 +1,150 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Challenge Forge</title>
-</head>
-<body>
-    <h1>🎮 Challenge Forge</h1>
-    <p>Think I can't beat it? Submit a challenge.</p>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <h2>Current Challenges</h2>
-    <ul>
-        <li>Minecraft: Beat the Ender Dragon with no armor.</li>
-        <li>Roblox: Win a match using no abilities.</li>
-    </ul>
+<title>Challenge Forge</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0b0f19;
+color:white;
+}
+
+.hero{
+padding:80px 20px;
+text-align:center;
+background:linear-gradient(135deg,#00ff99,#0077ff);
+}
+
+.hero h1{
+font-size:3rem;
+color:black;
+}
+
+.hero p{
+color:black;
+margin-top:10px;
+font-size:1.1rem;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 20px;
+background:black;
+color:white;
+text-decoration:none;
+border-radius:10px;
+}
+
+.section{
+padding:40px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+.challenge-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#181f2f;
+padding:20px;
+border-radius:12px;
+border:1px solid #333;
+}
+
+.card h3{
+color:#00ff99;
+}
+
+.difficulty{
+display:inline-block;
+margin-top:10px;
+padding:5px 10px;
+border-radius:5px;
+background:#ff9500;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<h1>🎮 Challenge Forge</h1>
+<p>Think I can't beat it? Prove it.</p>
+
+<a href="#" class="btn">
+Submit Challenge
+</a>
+</div>
+
+<div class="section">
+
+<h2>🔥 Active Challenges</h2>
+
+<br>
+
+<div class="challenge-grid">
+
+<div class="card">
+<h3>Minecraft</h3>
+<p>Beat the Ender Dragon with no armor.</p>
+<div class="difficulty">Hard</div>
+</div>
+
+<div class="card">
+<h3>Roblox</h3>
+<p>Win a match without abilities.</p>
+<div class="difficulty">Medium</div>
+</div>
+
+<div class="card">
+<h3>Any Game</h3>
+<p>Create a challenge and I'll attempt it.</p>
+<div class="difficulty">Open</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>🏆 Stats</h2>
+
+<br>
+
+<p>Completed Challenges: 0</p>
+<p>Failed Challenges: 0</p>
+<p>Total Earned: $0</p>
+
+</div>
+
+<footer>
+
+Challenge Forge © 2026
+
+</footer>
+
 </body>
 </html>
