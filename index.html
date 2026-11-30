@@ -7,143 +7,218 @@
 <title>Challenge Forge</title>
 
 <style>
+:root{
+  --bg:#0b1020;
+  --card:#141b2d;
+  --accent:#00f5ff;
+  --accent2:#00ff88;
+  --text:#ffffff;
+}
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body{
-background:#0b0f19;
-color:white;
+  font-family:Segoe UI,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
 
 .hero{
-padding:80px 20px;
-text-align:center;
-background:linear-gradient(135deg,#00ff99,#0077ff);
+  text-align:center;
+  padding:100px 20px;
+  background:
+    radial-gradient(circle at top, #1f3b7a 0%, #0b1020 60%);
 }
 
 .hero h1{
-font-size:3rem;
-color:black;
+  font-size:4rem;
+  color:var(--accent);
+  text-shadow:0 0 20px var(--accent);
 }
 
 .hero p{
-color:black;
-margin-top:10px;
-font-size:1.1rem;
+  margin-top:15px;
+  font-size:1.2rem;
+  color:#d0d0d0;
+}
+
+.buttons{
+  margin-top:30px;
 }
 
 .btn{
-display:inline-block;
-margin-top:20px;
-padding:12px 20px;
-background:black;
-color:white;
-text-decoration:none;
-border-radius:10px;
+  display:inline-block;
+  padding:14px 24px;
+  margin:8px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.primary{
+  background:var(--accent);
+  color:black;
+}
+
+.secondary{
+  border:2px solid var(--accent2);
+  color:var(--accent2);
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
 }
 
 .section{
-padding:40px 20px;
-max-width:1000px;
-margin:auto;
+  padding:60px 0;
 }
 
-.challenge-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
+.section-title{
+  text-align:center;
+  margin-bottom:30px;
+  color:var(--accent2);
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
 }
 
 .card{
-background:#181f2f;
-padding:20px;
-border-radius:12px;
-border:1px solid #333;
+  background:rgba(20,27,45,.9);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:15px;
+  padding:20px;
+  transition:.3s;
 }
 
-.card h3{
-color:#00ff99;
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px rgba(0,245,255,.25);
 }
 
-.difficulty{
-display:inline-block;
-margin-top:10px;
-padding:5px 10px;
-border-radius:5px;
-background:#ff9500;
+.tag{
+  display:inline-block;
+  margin-top:12px;
+  padding:6px 12px;
+  border-radius:20px;
+  background:#ff8a00;
+  color:white;
+  font-size:.85rem;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat{
+  background:var(--card);
+  padding:25px;
+  text-align:center;
+  border-radius:15px;
+}
+
+.stat h2{
+  color:var(--accent);
+  font-size:2rem;
 }
 
 footer{
-text-align:center;
-padding:30px;
-color:#999;
+  text-align:center;
+  padding:30px;
+  border-top:1px solid rgba(255,255,255,.1);
+  color:#999;
 }
 
+@media(max-width:768px){
+  .hero h1{
+    font-size:2.5rem;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="hero">
-<h1>🎮 Challenge Forge</h1>
-<p>Think I can't beat it? Prove it.</p>
+<section class="hero">
+  <h1>⚔️ Challenge Forge</h1>
+  <p>Think I can't beat it? Create the challenge.</p>
 
-<a href="https://forms.gle/8d2thKi3RJndDVNF8" class="btn">
-Submit Challenge
-</a>
-</div>
+  <div class="buttons">
+    <a href="#" class="btn primary">Submit Challenge</a>
+    <a href="#" class="btn secondary">Join Discord</a>
+  </div>
+</section>
 
-<div class="section">
+<section class="section container">
 
-<h2>🔥 Active Challenges</h2>
+  <h2 class="section-title">🔥 Active Challenges</h2>
 
-<br>
+  <div class="cards">
 
-<div class="challenge-grid">
+    <div class="card">
+      <h3>Minecraft</h3>
+      <p>Beat the Ender Dragon using only iron gear.</p>
+      <span class="tag">Hard</span>
+    </div>
 
-<div class="card">
-<h3>Minecraft</h3>
-<p>Beat the Ender Dragon with no armor.</p>
-<div class="difficulty">Hard</div>
-</div>
+    <div class="card">
+      <h3>Roblox</h3>
+      <p>Win a match without using abilities.</p>
+      <span class="tag">Medium</span>
+    </div>
 
-<div class="card">
-<h3>Roblox</h3>
-<p>Win a match without abilities.</p>
-<div class="difficulty">Medium</div>
-</div>
+    <div class="card">
+      <h3>Open Slot</h3>
+      <p>Your challenge could appear here.</p>
+      <span class="tag">Waiting</span>
+    </div>
 
-<div class="card">
-<h3>Any Game</h3>
-<p>Create a challenge and I'll attempt it.</p>
-<div class="difficulty">Open</div>
-</div>
+  </div>
 
-</div>
+</section>
 
-</div>
+<section class="section container">
 
-<div class="section">
+  <h2 class="section-title">🏆 Stats</h2>
 
-<h2>🏆 Stats</h2>
+  <div class="stats">
 
-<br>
+    <div class="stat">
+      <h2>0</h2>
+      <p>Completed</p>
+    </div>
 
-<p>Completed Challenges: 0</p>
-<p>Failed Challenges: 0</p>
-<p>Total Earned: $0</p>
+    <div class="stat">
+      <h2>0</h2>
+      <p>Failed</p>
+    </div>
 
-</div>
+    <div class="stat">
+      <h2>$0</h2>
+      <p>Earned</p>
+    </div>
+
+  </div>
+
+</section>
 
 <footer>
-
-Challenge Forge © 2026
-
+  Challenge Forge © 2026
 </footer>
 
 </body>
