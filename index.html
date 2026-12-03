@@ -153,36 +153,142 @@ footer{
     font-size:2.5rem;
   }
 }
+  nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:15px;
+    background:#1d0b4f;
+    border-bottom:4px solid #ffe600;
+}
+
+nav a{
+    color:#ffe600;
+    text-decoration:none;
+    background:#2e146e;
+    padding:10px 15px;
+    border:3px solid #000;
+    box-shadow:4px 4px 0px #000;
+    transition:0.2s;
+}
+
+nav a:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:6px 6px 0px #000;
+}
+  .challenge-link{
+    text-decoration:none;
+    color:white;
+}
+
+.progress-bar{
+    width:100%;
+    height:20px;
+    background:#111;
+    border:2px solid #ffe600;
+    border-radius:10px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress-fill{
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        #00ff85,
+        #00e5ff
+    );
+}
+
 </style>
+
+
+  
 </head>
 
-<body>
+ <body>
 
-<section class="hero">
- <section class="hero">
+<nav>
+    <a href="#home">🏠 Home</a>
+    <a href="#active">🎯 Challenges</a>
+    <a href="#completed">✅ Completed</a>
+    <a href="#leaderboard">🏆 Leaderboard</a>
+    <a href="#profile">👤 Profile</a>
+</nav>
 
-<h1>⚡ CHALLENGE FORGE ⚡</h1>
-<p>PRESS START</p>
+<section id="home" class="hero">
+    <h1>⚡ CHALLENGE FORGE ⚡</h1>
+    <p>PRESS START</p>
 
-
-  <div class="buttons">
-    <a href="#" class="btn primary">Submit Challenge</a>
-    <a href="#" class="btn secondary">Join Discord</a>
-  </div>
+    <div class="buttons">
+        <a href="#" class="btn primary">Submit Challenge</a>
+        <a href="#" class="btn secondary">Join Discord</a>
+    </div>
 </section>
 
-<section class="section container">
+<section id="active" class="section container">
+    <h2 class="section-title">🔥 Active Challenges</h2>
 
-  <h2 class="section-title">🔥 Active Challenges</h2>
+    <div class="cards">
 
-  <div class="cards">
+        <div class="card">
+            <h3>Minecraft</h3>
+            <p>Beat the Ender Dragon using only iron gear.</p>
+            <span class="tag">Hard</span>
+        </div>
+
+    </div>
+</section>
+
+<section id="completed" class="section container">
+    <h2 class="section-title">✅ COMPLETED QUESTS</h2>
 
     <div class="card">
-      <h3>Minecraft</h3>
-      <p>Beat the Ender Dragon using only iron gear.</p>
-      <span class="tag">Hard</span>
+        <h3>No completed challenges yet</h3>
+        <p>Your victories will appear here.</p>
     </div>
+</section>
 
+<section id="leaderboard" class="section container">
+    <h2 class="section-title">🏆 HIGH SCORES</h2>
+
+    <div class="card">
+        <p>🥇 Treyvaunt - 0 XP</p>
+        <p>🥈 Coming Soon</p>
+        <p>🥉 Coming Soon</p>
+    </div>
+</section>
+
+<section id="profile" class="section container">
+    <h2 class="section-title">👤 PLAYER PROFILE</h2>
+
+    <div class="card">
+        <p>Name: Treyvaunt</p>
+        <p>Rank: Rookie Challenger</p>
+        <p>Challenges Completed: 0</p>
+        <p>Total Earned: $0</p>
+    </div>
+</section>
+  
+</section>
+  
+  <div class="cards">
+
+<a href="challenge1.html" class="challenge-link">
+    <div class="card">
+        <h3>Minecraft</h3>
+        <p>Beat the Ender Dragon using only iron gear.</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:35%;"></div>
+        </div>
+
+        <p>Progress: 35%</p>
+
+        <span class="tag">Hard</span>
+    </div>
+</a>
     <div class="card">
       <h3>Roblox</h3>
       <p>Win a match without using abilities.</p>
