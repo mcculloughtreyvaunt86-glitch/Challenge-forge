@@ -4,77 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Submit Challenge</title>
-
-<style>
-body{
-    background:#120458;
-    color:white;
-    font-family:Arial,sans-serif;
-    padding:20px;
-}
-
-form{
-    max-width:600px;
-    margin:auto;
-}
-
-input, textarea, select{
-    width:100%;
-    padding:12px;
-    margin:10px 0;
-    border-radius:8px;
-    border:none;
-}
-
-button{
-    width:100%;
-    padding:15px;
-    background:#ffe600;
-    border:none;
-    font-weight:bold;
-    cursor:pointer;
-}
-</style>
 </head>
 
 <body>
 
-<h1>🎮 Submit Challenge</h1>
+<h1>Submit Challenge</h1>
 
-<form id="challengeForm"> method="POST">
+<form id="challengeForm">
 
-<input
-    type="text"
-    name="username"
-    placeholder="Your Username"
-    required
->
+<input id="game" placeholder="Game Name" required>
+<br><br>
 
-<input
-    type="text"
-    name="game"
-    placeholder="Game Name"
-    required
->
+<input id="title" placeholder="Challenge Title" required>
+<br><br>
 
-<textarea
-    name="challenge"
-    placeholder="Describe your challenge"
-    required>
-</textarea>
+<textarea id="description" placeholder="Challenge Description"></textarea>
+<br><br>
 
-<select name="difficulty">
-    <option>Easy</option>
-    <option>Medium</option>
-    <option>Hard</option>
-    <option>Insane</option>
+<select id="difficulty">
+  <option>Easy</option>
+  <option>Medium</option>
+  <option>Hard</option>
+  <option>Insane</option>
 </select>
 
+<br><br>
+
 <button type="submit">
-    Submit Challenge
+Submit Challenge
 </button>
 
 </form>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc
+}
+from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC-8Zy6G6GhyoRrHByJ7HIUcJ35H9Ur-ZY",
+  authDomain: "challenge-forge-a4eed.firebaseapp.com",
+  projectId: "challenge-forge-a4eed",
+  storageBucket: "challenge-forge-a4eed.firebasestorage.app",
+  messagingSenderId: "127857551351",
+  appId: "1:127857551351:web:4e171f47d11e40d82170f2",
+  measurementId: "G-T3MY8T8KJW"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document
+.getElementById("challengeForm")
+.addEventListener("submit", async (e) => {
+
+e.preventDefault();
+
+await addDoc(collection(db,"challenges"),{
+
+game: document.getElementById("game").value,
+title: document.getElementById("title").value,
+description: document.getElementById("description").value,
+difficulty: document.getElementById("difficulty").value,
+progress: 0,
+status: "Active"
+
+});
+
+alert("Challenge Submitted!");
+
+document.getElementById("challengeForm").reset();
+
+});
+
+</script>
 
 </body>
 </html>
