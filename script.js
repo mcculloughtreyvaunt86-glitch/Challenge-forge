@@ -1,25 +1,65 @@
-fetch("challenges.json")
-.then(response => response.json())
-.then(challenges => {
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 
-  const container = document.getElementById("challenge-list");
+import {
+    getFirestore,
+    collection,
+    getDocs
+}
+from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
-  challenges.forEach(challenge => {
+const firebaseConfig = {
+  apiKey: "AIzaSyC-8Zy6G6GhyoRrHByJ7HIUcJ35H9Ur-ZY",
+  authDomain: "challenge-forge-a4eed.firebaseapp.com",
+  projectId: "challenge-forge-a4eed",
+  storageBucket: "challenge-forge-a4eed.firebasestorage.app",
+  messagingSenderId: "127857551351",
+  appId: "1:127857551351:web:4e171f47d11e40d82170f2",
+  measurementId: "G-T3MY8T8KJW"
+};
 
-    container.innerHTML += `
-      <div class="card">
-        <h3>${challenge.game}</h3>
-        <p>${challenge.title}</p>
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-        <div class="progress-bar">
-          <div class="progress-fill"
-               style="width:${challenge.progress}%">
-          </div>
+const challengeList = document.getElementById("challenge-list");
+const emptyMessage = document.getElementById("empty-message");
+
+async function loadChallenges() {
+
+    const snapshot = await getDocs(
+        collection(db, "challenges")
+    );
+
+    if(snapshot.empty){
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    snapshot.forEach((doc) => {
+
+        const challenge = doc.data();
+
+        challengeList.innerHTML += `
+        <div class="card">
+
+            <h3>${challenge.game}</h3>
+
+            <h4>${challenge.title}</h4>
+
+            <p>${challenge.description}</p>
+
+            <br>
+
+            <p>Difficulty: ${challenge.difficulty}</p>
+
+            <p>Status: ${challenge.status}</p>
+
         </div>
+        `;
 
-        <p>${challenge.progress}% Complete</p>
-      </div>
-    `;
-  });
+    });
 
-});
+}
+
+loadChallenges();
