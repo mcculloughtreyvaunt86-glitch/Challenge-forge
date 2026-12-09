@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
 <style>
-  
-<style>
+
 :root{
   --bg:#0b1020;
   --card:#141b2d;
@@ -31,11 +31,36 @@ body{
   font-family:'Press Start 2P', cursive;
 }
 
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:15px;
+  background:#1d0b4f;
+  border-bottom:4px solid #ffe600;
+}
+
+nav a{
+  color:#ffe600;
+  text-decoration:none;
+  background:#2e146e;
+  padding:10px 15px;
+  border:3px solid #000;
+  box-shadow:4px 4px 0 #000;
+  transition:.2s;
+}
+
+nav a:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:6px 6px 0 #000;
+}
+
 .hero{
   text-align:center;
   padding:100px 20px;
   background:
-    radial-gradient(circle at top, #1f3b7a 0%, #0b1020 60%);
+  radial-gradient(circle at top,#1f3b7a 0%,#0b1020 60%);
 }
 
 .hero h1{
@@ -60,7 +85,6 @@ body{
   margin:8px;
   border-radius:10px;
   text-decoration:none;
-  font-weight:bold;
   transition:.3s;
 }
 
@@ -105,22 +129,6 @@ body{
   border:1px solid rgba(255,255,255,.1);
   border-radius:15px;
   padding:20px;
-  transition:.3s;
-}
-
-.card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 0 20px rgba(0,245,255,.25);
-}
-
-.tag{
-  display:inline-block;
-  margin-top:12px;
-  padding:6px 12px;
-  border-radius:20px;
-  background:#ff8a00;
-  color:white;
-  font-size:.85rem;
 }
 
 .stats{
@@ -149,165 +157,114 @@ footer{
 }
 
 @media(max-width:768px){
+
   .hero h1{
     font-size:2.5rem;
   }
-}
+
   nav{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:12px;
-    padding:15px;
-    background:#1d0b4f;
-    border-bottom:4px solid #ffe600;
-}
+    gap:8px;
+  }
 
-nav a{
-    color:#ffe600;
-    text-decoration:none;
-    background:#2e146e;
-    padding:10px 15px;
-    border:3px solid #000;
-    box-shadow:4px 4px 0px #000;
-    transition:0.2s;
-}
-
-nav a:hover{
-    transform:translate(-2px,-2px);
-    box-shadow:6px 6px 0px #000;
-}
-  .challenge-link{
-    text-decoration:none;
-    color:white;
-}
-
-.progress-bar{
-    width:100%;
-    height:20px;
-    background:#111;
-    border:2px solid #ffe600;
-    border-radius:10px;
-    overflow:hidden;
-    margin:15px 0;
-}
-
-.progress-fill{
-    height:100%;
-    background:linear-gradient(
-        90deg,
-        #00ff85,
-        #00e5ff
-    );
+  nav a{
+    font-size:12px;
+  }
 }
 
 </style>
 
-
-  
 </head>
 
- <body>
+<body>
 
 <nav>
-    <a href="#home">🏠 Home</a>
-    <a href="#active">🎯 Challenges</a>
-    <a href="#completed">✅ Completed</a>
-    <a href="#leaderboard">🏆 Leaderboard</a>
-    <a href="#profile">👤 Profile</a>
+  <a href="#home">🏠 Home</a>
+  <a href="#active">🎯 Challenges</a>
+  <a href="#completed">✅ Completed</a>
+  <a href="#leaderboard">🏆 Leaderboard</a>
+  <a href="#profile">👤 Profile</a>
 </nav>
 
 <section id="home" class="hero">
-    <h1>⚡ CHALLENGE FORGE ⚡</h1>
-    <p>PRESS START</p>
 
-    <div class="buttons">
-       <a href="submit.html" class="btn primary">Submit Challenge</a>
-        <a href="#" class="btn secondary">Join Discord</a>
-    </div>
+  <h1>⚡ CHALLENGE FORGE ⚡</h1>
+
+  <p>PRESS START</p>
+
+  <div class="buttons">
+    <a href="submit.html" class="btn primary">
+      Submit Challenge
+    </a>
+
+    <a href="#" class="btn secondary">
+      Join Discord
+    </a>
+  </div>
+
 </section>
 
 <section id="active" class="section container">
-    <h2 class="section-title">🔥 Active Challenges</h2>
 
-    <div id="challenge-list" class="cards">
+  <h2 class="section-title">
+    🎯 COMMUNITY CHALLENGES
+  </h2>
 
-        <div class="card">
-            <h3>Minecraft</h3>
-            <p>Beat the Ender Dragon using only iron gear.</p>
-            <span class="tag">Hard</span>
-        </div>
+  <div id="empty-message" class="card">
+    <h3>No Challenges Yet</h3>
+    <p>Be the first player to submit a challenge.</p>
+  </div>
 
-    </div>
+  <div id="challenge-list" class="cards"></div>
+
 </section>
 
 <section id="completed" class="section container">
-    <h2 class="section-title">✅ COMPLETED QUESTS</h2>
 
-    <div class="card">
-        <h3>No completed challenges yet</h3>
-        <p>Your victories will appear here.</p>
-    </div>
+  <h2 class="section-title">
+    ✅ COMPLETED QUESTS
+  </h2>
+
+  <div class="card">
+    <h3>No completed challenges yet</h3>
+    <p>Your victories will appear here.</p>
+  </div>
+
 </section>
 
 <section id="leaderboard" class="section container">
-    <h2 class="section-title">🏆 HIGH SCORES</h2>
 
-    <div class="card">
-        <p>🥇 Treyvaunt - 0 XP</p>
-        <p>🥈 Coming Soon</p>
-        <p>🥉 Coming Soon</p>
-    </div>
+  <h2 class="section-title">
+    🏆 HIGH SCORES
+  </h2>
+
+  <div class="card">
+    <p>🥇 Treyvaunt - 0 XP</p>
+    <p>🥈 Coming Soon</p>
+    <p>🥉 Coming Soon</p>
+  </div>
+
 </section>
 
 <section id="profile" class="section container">
-    <h2 class="section-title">👤 PLAYER PROFILE</h2>
 
-    <div class="card">
-        <p>Name: Treyvaunt</p>
-        <p>Rank: Rookie Challenger</p>
-        <p>Challenges Completed: 0</p>
-        <p>Total Earned: $0</p>
-    </div>
-</section>
-  
-</section>
-  
-  <div class="cards">
+  <h2 class="section-title">
+    👤 PLAYER PROFILE
+  </h2>
 
-<a href="challenge1.html" class="challenge-link">
-    <div class="card">
-        <h3>Minecraft</h3>
-        <p>Beat the Ender Dragon using only iron gear.</p>
-
-        <div class="progress-bar">
-            <div class="progress-fill" style="width:35%;"></div>
-        </div>
-
-        <p>Progress: 35%</p>
-
-        <span class="tag">Hard</span>
-    </div>
-</a>
-    <div class="card">
-      <h3>Roblox</h3>
-      <p>Win a match without using abilities.</p>
-      <span class="tag">Medium</span>
-    </div>
-
-    <div class="card">
-      <h3>Open Slot</h3>
-      <p>Your challenge could appear here.</p>
-      <span class="tag">Waiting</span>
-    </div>
-
+  <div class="card">
+    <p>Name: Treyvaunt</p>
+    <p>Rank: Rookie Challenger</p>
+    <p>Challenges Completed: 0</p>
+    <p>Total Earned: $0</p>
   </div>
 
 </section>
 
 <section class="section container">
 
-  <h2 class="section-title">🏆 Stats</h2>
+  <h2 class="section-title">
+    📊 STATS
+  </h2>
 
   <div class="stats">
 
@@ -334,7 +291,7 @@ nav a:hover{
   Challenge Forge © 2026
 </footer>
 
-<script src="script.js"></script>
-   
+<script type="module" src="script.js"></script>
+
 </body>
 </html>
