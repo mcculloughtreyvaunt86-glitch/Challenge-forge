@@ -1,73 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Quest #001</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Challenge Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
 <style>
+
 body{
-    background:#120458;
+    background:#0b1020;
     color:white;
     font-family:'Press Start 2P', cursive;
     padding:20px;
 }
 
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
 .card{
-    background:#1d0b4f;
-    padding:20px;
+    background:#141b2d;
     border-radius:15px;
+    padding:30px;
+    border:2px solid #00f5ff;
 }
 
-.progress-bar{
-    width:100%;
-    height:25px;
-    background:#111;
-    border:2px solid #ffe600;
-}
-
-.progress-fill{
-    width:35%;
-    height:100%;
-    background:#00ff85;
-}
-
-a{
+.back{
     color:#ffe600;
+    text-decoration:none;
 }
+
+.status{
+    display:inline-block;
+    margin-top:15px;
+    background:#00ff88;
+    color:black;
+    padding:10px;
+    border-radius:10px;
+}
+
 </style>
 </head>
 
 <body>
 
-<a href="index.html">⬅ Back</a>
+<div class="container">
 
-<div class="card">
+<a href="index.html" class="back">
+⬅ Back to Challenge Forge
+</a>
 
-<h1>QUEST #001</h1>
+<br><br>
 
-<h2>Minecraft</h2>
+<div id="challenge-card" class="card">
+Loading...
+</div>
 
-<p>Beat the Ender Dragon using only iron gear.</p>
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+
+import {
+getFirestore,
+doc,
+getDoc
+}
+from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC-8Zy6G6GhyoRrHByJ7HIUcJ35H9Ur-ZY",
+  authDomain: "challenge-forge-a4eed.firebaseapp.com",
+  projectId: "challenge-forge-a4eed",
+  storageBucket: "challenge-forge-a4eed.firebasestorage.app",
+  messagingSenderId: "127857551351",
+  appId: "1:127857551351:web:4e171f47d11e40d82170f2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const params = new URLSearchParams(window.location.search);
+const challengeId = params.get("id");
+
+const challengeRef = doc(db,"challenges",challengeId);
+const challengeSnap = await getDoc(challengeRef);
+
+const challenge = challengeSnap.data();
+
+document.getElementById("challenge-card").innerHTML = `
+<h1>${challenge.title}</h1>
 
 <br>
 
-<p>Status: ACTIVE</p>
-
-<p>Difficulty: HARD</p>
-
-<p>Reward: $0</p>
-
-<p>Attempts: 3</p>
+<h2>${challenge.game}</h2>
 
 <br>
 
-<div class="progress-bar">
-    <div class="progress-fill"></div>
+<p>${challenge.description}</p>
+
+<br>
+
+<div class="status">
+${challenge.status}
 </div>
 
-<p>Progress: 35%</p>
+<br><br>
 
-</div>
+<p>Difficulty: ${challenge.difficulty}</p>
+
+<p>Progress: ${challenge.progress}%</p>
+
+<p>Attempts: ${challenge.attempts}</p>
+
+`;
+
+</script>
 
 </body>
 </html>
