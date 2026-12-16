@@ -26,40 +26,57 @@ const emptyMessage = document.getElementById("empty-message");
 
 async function loadChallenges() {
 
-    const snapshot = await getDocs(
-        collection(db, "challenges")
-    );
+    try {
 
-    if(snapshot.empty){
-        return;
+        const snapshot = await getDocs(
+            collection(db, "challenges")
+        );
+
+        if (snapshot.empty) {
+            return;
+        }
+
+        emptyMessage.style.display = "none";
+
+        snapshot.forEach((doc) => {
+
+            const challenge = doc.data();
+
+            challengeList.innerHTML += `
+            <a href="challenge.html?id=${doc.id}"
+               style="text-decoration:none;color:white;">
+
+                <div class="card">
+
+                    <h3>${challenge.game}</h3>
+
+                    <h4>${challenge.title}</h4>
+
+                    <p>${challenge.description}</p>
+
+                    <br>
+
+                    <p>Difficulty: ${challenge.difficulty}</p>
+
+                    <p>Status: ${challenge.status}</p>
+
+                </div>
+
+            </a>
+            `;
+
+        });
+
+    } catch (error) {
+
+        console.error("Error loading challenges:", error);
+
+        challengeList.innerHTML = `
+            <div class="card">
+                <h3>⚠️ Error Loading Challenges</h3>
+                <p>${error.message}</p>
+            </div>
+        `;
     }
 
-    emptyMessage.style.display = "none";
-
-    snapshot.forEach((doc) => {
-
-        const challenge = doc.data();
-
-        challengeList.innerHTML += `
-        <div class="card">
-
-            <h3>${challenge.game}</h3>
-
-            <h4>${challenge.title}</h4>
-
-            <p>${challenge.description}</p>
-
-            <br>
-
-            <p>Difficulty: ${challenge.difficulty}</p>
-
-            <p>Status: ${challenge.status}</p>
-
-        </div>
-        `;
-
-    });
-
 }
-
-loadChallenges();
