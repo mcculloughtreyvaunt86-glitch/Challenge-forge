@@ -1,12 +1,10 @@
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 
 import {
     getFirestore,
     collection,
-    getDocs
-}
-from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC-8Zy6G6GhyoRrHByJ7HIUcJ35H9Ur-ZY",
@@ -14,69 +12,122 @@ const firebaseConfig = {
   projectId: "challenge-forge-a4eed",
   storageBucket: "challenge-forge-a4eed.firebasestorage.app",
   messagingSenderId: "127857551351",
-  appId: "1:127857551351:web:4e171f47d11e40d82170f2",
-  measurementId: "G-T3MY8T8KJW"
+  appId: "1:127857551351:web:4e171f47d11e40d82170f2"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const challengeList = document.getElementById("challenge-list");
+const activeList = document.getElementById("challenge-list");
+const completedList = document.getElementById("completed-list");
 const emptyMessage = document.getElementById("empty-message");
 
-async function loadChallenges() {
+const escapeHTML = value =>
+    String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
 
-    try {
+function createChallengeCard(id, challenge) {
 
-        const snapshot = await getDocs(
-            collection(db, "challenges")
-        );
+    const progress = Math.max(
+        0,
+        Math.min(100, Number(challenge.progress) || 0)
+    );
 
-        if (snapshot.empty) {
-            return;
-        }
+    const card = document.createElement("a");
 
-        emptyMessage.style.display = "none";
+    card.href = `challenge.html?id=${encodeURIComponent(id)}`;
+    card.className = "challenge-link";
 
-        snapshot.forEach((doc) => {
+    card.style.textDecoration = "none";
+    card.style.color = "white";
 
-            const challenge = doc.data();
+    card.innerHTML = `
+        <div class="card">
 
-            challengeList.innerHTML += `
-            <a href="challenge.html?id=${doc.id}"
-               style="text-decoration:none;color:white;">
+            <h3>🎮 ${escapeHTML(challenge.game)}</h3>
 
-                <div class="card">
+            <h4>${escapeHTML(challenge.title)}</h4>
 
-                    <h3>${challenge.game}</h3>
+            <p>${escapeHTML(challenge.description)}</p>
 
-                    <h4>${challenge.title}</h4>
+            <p>⚡ ${escapeHTML(challenge.difficulty)}</p>
 
-                    <p>${challenge.description}</p>
+            <p>🎯 ${escapeHTML(challenge.status || "Active")}</p>
 
-                    <br>
-
-                    <p>Difficulty: ${challenge.difficulty}</p>
-
-                    <p>Status: ${challenge.status}</p>
-
+            <div class="progress-bar">
+                <div class="progress-fill"
+                     style="width:${progress}%">
                 </div>
-
-            </a>
-            `;
-
-        });
-
-    } catch (error) {
-
-        console.error("Error loading challenges:", error);
-
-        challengeList.innerHTML = `
-            <div class="card">
-                <h3>⚠️ Error Loading Challenges</h3>
-                <p>${error.message}</p>
             </div>
-        `;
-    }
 
+            <p>${progress}% COMPLETE</p>
+
+        </div>
+    `;
+
+    return card;
 }
+
+function loadChallenges() {
+
+    onSnapshot(
+        collection(db, "challenges"),
+
+        snapshot => {
+
+            activeList.replaceChildren();
+            completedList.replaceChildren();
+
+            let activeCount = 0;
+            let completedCount = 0;
+
+            snapshot.forEach(document => {
+
+                const challenge = document.data();
+                const status = challenge.status || "Active";
+
+                if (status === "Completed") {
+
+                    completedList.appendChild(
+                        createChallengeCard(document.id, challenge)
+                    );
+
+                    completedCount++;
+
+                } else if (status !== "Rejected") {
+
+                    activeList.appendChild(
+                        createChallengeCard(document.id, challenge)
+                    );
+
+                    activeCount++;
+                }
+
+            });
+
+            emptyMessage.style.display =
+                activeCount === 0 ? "block" : "none";
+
+            if (completedCount === 0) {
+                const message = document.createElement("p");
+                message.textContent = "No completed quests yet.";
+                completedList.appendChild(message);
+            }
+
+        },
+
+        error => {
+            console.error("Firebase error:", error);
+            emptyMessage.style.display = "none";
+            activeList.textContent =
+                "Unable to load challenges. Please try again.";
+        }
+    );
+}
+
+loadChallenges();
