@@ -433,8 +433,10 @@ async function loadChallenges() {
 
                 try {
                     await updateDoc(doc(db, "challenges", item.id), {
-                        status,
-                        progress: value
+    status: status,
+    progress: value,
+    published: !["Pending", "Rejected"].includes(status)
+});
                     });
 
                     notify("Challenge updated!");
