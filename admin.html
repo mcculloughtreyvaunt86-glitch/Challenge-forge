@@ -334,6 +334,49 @@ document.getElementById("logout")
 document.getElementById("refresh")
 .addEventListener("click", loadChallenges);
 
+function checkChallenge(challenge) {
+
+    const game = String(challenge.game || "").trim();
+    const title = String(challenge.title || "").trim();
+    const description = String(challenge.description || "").trim();
+
+    const combined = `${game} ${title} ${description}`.toLowerCase();
+
+    const problems = [];
+
+    if (game.length < 2) {
+        problems.push("Game name is too short");
+    }
+
+    if (title.length < 5) {
+        problems.push("Challenge title is too short");
+    }
+
+    if (description.length < 15) {
+        problems.push("Description needs more detail");
+    }
+
+    if (/(https?:\/\/|www\.)/i.test(combined)) {
+        problems.push("Contains a link");
+    }
+
+    if (/(.)\1{9,}/i.test(combined)) {
+        problems.push("Possible spam");
+    }
+
+    if (problems.length === 0) {
+        return {
+            result: "PASSED",
+            reason: "No basic problems detected"
+        };
+    }
+
+    return {
+        result: "REVIEW",
+        reason: problems.join(", ")
+    };
+}
+    
 async function loadChallenges() {
 
     if (!isAdmin()) return;
@@ -362,8 +405,16 @@ async function loadChallenges() {
             card.className = "card";
 
             const progress = clampProgress(challenge.progress);
-
+            const moderation = checkChallenge(challenge);
+            
             card.innerHTML = `
+            <p>🤖 AUTO-MODERATION:
+    ${moderation.result}
+</p>
+
+<p>
+    ${escapeHTML(moderation.reason)}
+</p>
                 <h3>${escapeHTML(challenge.title)}</h3>
                 <p>Game: ${escapeHTML(challenge.game)}</p>
                 <p>${escapeHTML(challenge.description)}</p>
