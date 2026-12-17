@@ -378,14 +378,15 @@ async function loadChallenges() {
 
                 <label>Update Status</label>
 
-                <select class="status-select">
-                    <option>Active</option>
-                    <option>Accepted</option>
-                    <option>In Progress</option>
-                    <option>Completed</option>
-                    <option>Failed</option>
-                    <option>Rejected</option>
-                </select>
+             <select class="status-select">
+    <option>Pending</option>
+    <option>Active</option>
+    <option>Accepted</option>
+    <option>In Progress</option>
+    <option>Completed</option>
+    <option>Failed</option>
+    <option>Rejected</option>
+</select>
 
                 <label>Progress Percentage (0-100)</label>
 
@@ -407,8 +408,8 @@ async function loadChallenges() {
             `;
 
             card.querySelector(".status-select").value =
-                ["Active","Accepted","In Progress","Completed",
-                 "Failed","Rejected"].includes(challenge.status)
+            ["Pending","Active","Accepted","In Progress",
+ "Completed","Failed","Rejected"].includes(challenge.status)
                  ? challenge.status : "Active";
 
             card.querySelector(".save")
