@@ -1,30 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d1b">
 
 <title>Challenge Forge | The Challenged</title>
 
-    <a
-  href="https://cash.app/$annajones83"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="btn">
-  💚 PAY WITH CASH APP
-</a>
+<link
+rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap">
 
-<a
-  href="https://venmo.com/u/TJMccul"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="btn btn-outline">
-  💙 PAY WITH VENMO
-</a>
-    
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* =====================================
+   GLOBAL SETTINGS
+===================================== */
 
 :root {
     --bg: #090d1b;
@@ -58,10 +51,16 @@ a {
     color: inherit;
 }
 
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
 nav {
     background: #110e2c;
     padding: 18px 5%;
     border-bottom: 3px solid var(--purple);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -93,13 +92,58 @@ nav {
     color: var(--cyan);
 }
 
+
+/* =====================================
+   LANGUAGE AND CURRENCY SETTINGS
+===================================== */
+
+.global-settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.global-settings label {
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+.global-settings select {
+    background: var(--panel);
+    color: white;
+    border: 2px solid var(--cyan);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+#currencyMessage {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
 .hero {
     min-height: 480px;
     padding: 90px 20px;
     text-align: center;
+
     background:
-        radial-gradient(circle at 50% 20%, #283b7b, transparent 60%),
-        linear-gradient(180deg, #100c30, var(--bg));
+        radial-gradient(
+            circle at 50% 20%,
+            #283b7b,
+            transparent 60%
+        ),
+        linear-gradient(
+            180deg,
+            #100c30,
+            var(--bg)
+        );
 }
 
 .player-tag {
@@ -110,9 +154,12 @@ nav {
 
 .hero h1 {
     font-family: 'Press Start 2P', cursive;
+
     font-size: clamp(25px, 5vw, 55px);
     line-height: 1.6;
+
     color: var(--cyan);
+
     text-shadow: 0 0 25px #00e5ff88;
 }
 
@@ -129,17 +176,27 @@ nav {
     font-size: 21px;
 }
 
+
+/* =====================================
+   BUTTONS
+===================================== */
+
 .btn {
     display: inline-block;
+
     padding: 15px 28px;
     margin: 10px;
+
     background: var(--cyan);
     color: #000;
+
     font-weight: bold;
     text-decoration: none;
+
     border-radius: 8px;
     border: 2px solid var(--cyan);
-    transition: .2s;
+
+    transition: 0.2s;
 }
 
 .btn:hover {
@@ -151,6 +208,52 @@ nav {
     background: transparent;
     color: var(--cyan);
 }
+
+
+/* =====================================
+   PAYMENT OPTIONS
+===================================== */
+
+.payment-options {
+    margin: 35px auto;
+    padding: 25px;
+    max-width: 650px;
+
+    background: var(--panel);
+
+    border: 2px solid var(--purple);
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+.payment-options h3 {
+    color: var(--yellow);
+    font-size: 22px;
+}
+
+.cashapp-btn {
+    background: #00d632;
+    border-color: #00d632;
+    color: black;
+}
+
+.venmo-btn {
+    background: #008cff;
+    border-color: #008cff;
+    color: white;
+}
+
+.payment-note {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   PAGE CONTAINERS
+===================================== */
 
 .container {
     width: 92%;
@@ -164,11 +267,19 @@ section {
 
 .section-title {
     font-family: 'Press Start 2P', cursive;
+
     font-size: clamp(15px, 2.5vw, 23px);
+
     color: var(--green);
+
     margin-bottom: 35px;
     line-height: 1.8;
 }
+
+
+/* =====================================
+   PLAYER PROFILE
+===================================== */
 
 .profile {
     display: grid;
@@ -179,21 +290,33 @@ section {
 
 .avatar {
     height: 180px;
-    background: linear-gradient(135deg, #35136b, #056779);
+
+    background: linear-gradient(
+        135deg,
+        #35136b,
+        #056779
+    );
+
     border: 3px solid var(--cyan);
     border-radius: 18px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     font-family: 'Press Start 2P', cursive;
     font-size: 30px;
+
     color: white;
+
     box-shadow: 0 0 25px #00e5ff33;
 }
 
 .panel {
     background: var(--panel);
+
     padding: 30px;
+
     border: 1px solid #33405f;
     border-radius: 15px;
 }
@@ -204,18 +327,31 @@ section {
 
 .badge {
     display: inline-block;
+
     padding: 6px 12px;
     border-radius: 6px;
+
     background: #173e36;
     color: var(--green);
+
     font-size: 14px;
     font-weight: bold;
 }
 
+
+/* =====================================
+   CHALLENGE CARDS
+===================================== */
+
 .cards {
     display: grid;
+
     grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        repeat(
+            auto-fit,
+            minmax(min(100%, 280px), 1fr)
+        );
+
     gap: 25px;
 }
 
@@ -227,17 +363,23 @@ section {
 
 .card {
     height: 100%;
+
     background: var(--panel);
+
     border: 2px solid #293450;
     border-radius: 14px;
+
     padding: 25px;
-    transition: .2s;
+
+    transition: 0.2s;
     overflow-wrap: anywhere;
 }
 
 .challenge-link:hover .card {
     transform: translateY(-5px);
+
     border-color: var(--cyan);
+
     box-shadow: 0 0 20px #00e5ff44;
 }
 
@@ -252,13 +394,22 @@ section {
     font-size: 21px;
 }
 
+
+/* =====================================
+   BOUNTIES
+===================================== */
+
 .bounty {
     background: #382f0c;
     color: var(--yellow);
+
     padding: 10px 15px;
+
     border-radius: 8px;
+
     font-weight: bold;
     font-size: 20px;
+
     display: inline-block;
     margin: 15px 0;
 }
@@ -268,38 +419,67 @@ section {
     font-weight: bold;
 }
 
+
+/* =====================================
+   PROGRESS BARS
+===================================== */
+
 .progress-bar {
     height: 18px;
+
     background: #060915;
+
     border: 2px solid #36415e;
     border-radius: 12px;
+
     margin-top: 15px;
+
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--purple), var(--cyan));
-    transition: width .3s;
+
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--cyan)
+    );
+
+    transition: width 0.3s;
 }
+
+
+/* =====================================
+   PLAYER STATS
+===================================== */
 
 .stats {
     display: grid;
+
     grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+        repeat(
+            auto-fit,
+            minmax(min(100%, 200px), 1fr)
+        );
+
     gap: 20px;
 }
 
 .stat {
     background: var(--panel);
+
     padding: 30px 15px;
+
     text-align: center;
+
     border: 2px solid #33405f;
     border-radius: 12px;
 }
 
 .stat h2 {
     color: var(--cyan);
+
     font-size: 36px;
     margin: 0;
 }
@@ -309,27 +489,53 @@ section {
     font-weight: bold;
 }
 
+
+/* =====================================
+   EMPTY CHALLENGE MESSAGE
+===================================== */
+
 .empty {
     background: var(--panel);
+
     padding: 25px;
+
     border-radius: 12px;
+
     color: var(--muted);
 }
+
+
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
     border-top: 2px solid #293450;
+
     text-align: center;
+
     padding: 30px;
+
     color: var(--muted);
 }
 
+
+/* =====================================
+   MOBILE AND TABLET SUPPORT
+===================================== */
+
 @media(max-width:650px) {
+
     nav {
         justify-content: center;
         text-align: center;
     }
 
     .nav-links {
+        justify-content: center;
+    }
+
+    .global-settings {
         justify-content: center;
     }
 
@@ -349,152 +555,405 @@ footer {
     .panel {
         padding: 20px;
     }
+
+    .payment-options {
+        padding: 18px;
+    }
+
+    .btn {
+        max-width: 100%;
+    }
 }
 
-    /* PAYMENT SECTION */
-
-.payment-options {
-    margin: 35px auto;
-    padding: 25px;
-    max-width: 650px;
-    background: #151c31;
-    border: 2px solid #9955ff;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.payment-options h3 {
-    color: #ffe600;
-    font-size: 22px;
-}
-
-.cashapp-btn {
-    background: #00d632;
-    border-color: #00d632;
-    color: #000;
-}
-
-.venmo-btn {
-    background: #008cff;
-    border-color: #008cff;
-    color: #fff;
-}
-
-.payment-note {
-    color: #aab6ce;
-    font-size: 14px;
-    margin-top: 20px;
-}
 </style>
+
 </head>
+
 
 <body>
 
-<nav>
-    <div class="logo">⚡ CHALLENGE FORGE</div>
 
-        <div class="nav-links">
-    <a href="#home">HOME</a>
-    <a href="#player">PLAYER</a>
-    <a href="#challenges">CHALLENGES</a>
-    <a href="#completed">COMPLETED</a>
-    <a href="#stats">STATS</a>
-    <a href="admin.html">🔐 ADMIN LOGIN</a>
-</div>
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
+<nav>
+
+    <div class="logo">
+        ⚡ CHALLENGE FORGE
     </div>
+
+
+    <!-- LANGUAGE AND CURRENCY -->
+
+    <div class="global-settings">
+
+        <label for="languageSelect">
+            🌐 Language
+        </label>
+
+        <select id="languageSelect">
+
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+
+        </select>
+
+
+        <label for="currencySelect">
+            💱 Currency
+        </label>
+
+        <select id="currencySelect">
+
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="CAD">CAD</option>
+            <option value="JPY">JPY</option>
+            <option value="AUD">AUD</option>
+
+        </select>
+
+        <span
+            id="currencyMessage"
+            aria-live="polite">
+        </span>
+
+    </div>
+
+
+    <!-- WEBSITE MENU -->
+
+    <div class="nav-links">
+
+        <a href="#home">HOME</a>
+
+        <a href="#player">PLAYER</a>
+
+        <a href="#challenges">CHALLENGES</a>
+
+        <a href="#completed">COMPLETED</a>
+
+        <a href="#stats">STATS</a>
+
+        <a href="admin.html">🔐 ADMIN LOGIN</a>
+
+    </div>
+
 </nav>
+
+
+
+<!-- =====================================
+     HOMEPAGE
+===================================== -->
 
 <header id="home" class="hero">
 
-    <div class="player-tag">PLAYER ONE HAS ENTERED</div>
+    <div class="player-tag">
+        PLAYER ONE HAS ENTERED
+    </div>
 
-    <h1>CHALLENGE<br>FORGE</h1>
+    <h1>
+        CHALLENGE<br>
+        FORGE
+    </h1>
 
-    <h2>The Challenged</h2>
+    <h2>
+        THE CHALLENGED
+    </h2>
 
     <p>
         Think you've got a gaming challenge I can't beat?
-        Pick the game, set the challenge, and offer a bounty.
+
+        Pick the game, create the challenge,
+        and offer a bounty.
+
         I'll decide if it's worth taking on.
     </p>
 
-    <a class="btn" href="submit.html">
-        🎯 CHALLENGE ME
-    </a>
 
-<!-- PAYMENT OPTIONS -->
-
-<div class="payment-options">
-
-    <h3>💰 SUPPORT THE CHALLENGED</h3>
-
-    <p>
-        Enjoy my gaming challenges?
-        Support my content!
-    </p>
-
-    <!-- CASH APP -->
     <a
-        href="https://cash.app/$annajones83"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn cashapp-btn">
-        💚 CASH APP
+        class="btn"
+        href="submit.html"
+        data-i18n="challenge">
+
+        CHALLENGE ME
+
     </a>
 
-    <!-- VENMO -->
+
     <a
-        href="https://venmo.com/u/TJMccul"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn venmo-btn">
-        💙 VENMO
-    </a>
+        class="btn btn-outline"
+        href="#challenges">
 
-    <p class="payment-note">
-        Payments here are voluntary support,
-        not guaranteed challenge bounties.
-    </p>
-
-</div>
-    
-    <a class="btn btn-outline" href="#challenges">
         VIEW MY QUESTS
+
     </a>
+
+
+
+    <!-- PAYMENT OPTIONS -->
+
+    <div class="payment-options">
+
+        <h3>
+            💰 SUPPORT THE CHALLENGED
+        </h3>
+
+        <p>
+            Enjoy my gaming challenges?
+
+            Support my content!
+        </p>
+
+
+        <!-- CASH APP -->
+
+        <a
+            href="https://cash.app/$annajones83"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn cashapp-btn">
+
+            💚 CASH APP
+
+        </a>
+
+
+        <!-- VENMO -->
+
+        <a
+            href="https://venmo.com/u/TJMccul"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn venmo-btn">
+
+            💙 VENMO
+
+        </a>
+
+
+        <p class="payment-note">
+            Payments here are voluntary support,
+            not guaranteed challenge bounties.
+        </p>
+
+    </div>
 
 </header>
 
+
+
+<!-- =====================================
+     PLAYER PROFILE
+===================================== -->
+
 <section id="player" class="container">
 
-    <h2 class="section-title">👤 PLAYER PROFILE</h2>
+    <h2 class="section-title">
+        👤 PLAYER PROFILE
+    </h2>
+
 
     <div class="panel profile">
 
-        <div class="avatar">DR</div>
+        <div class="avatar">
+            TC
+        </div>
+
 
         <div>
-            <h3>The Challenged</h3>
 
-            <span class="badge">CHALLENGE HUNTER</span>
+            <h3>
+                THE CHALLENGED
+            </h3>
+
+            <span class="badge">
+                CHALLENGE HUNTER
+            </span>
+
 
             <p>
                 Welcome to my gaming headquarters.
             </p>
 
             <p>
-                I'm taking on community challenges across
-                different games. Submit a challenge,
-                offer a bounty, and follow my progress.
+                I'm taking on community gaming
+                challenges across different games.
+            </p>
+
+            <p>
+                Submit a challenge, offer a bounty,
+                and follow my progress.
             </p>
 
             <p>
                 Not every challenge gets accepted.
+
                 Make yours interesting!
             </p>
+
         </div>
 
     </div>
 
 </section>
 
-<section id="challenges" class="
+
+
+<!-- =====================================
+     ACTIVE CHALLENGES
+===================================== -->
+
+<section id="challenges" class="container">
+
+    <h2
+        class="section-title"
+        data-i18n="active">
+
+        MY ACTIVE QUESTS
+
+    </h2>
+
+
+    <div
+        id="empty-message"
+        class="empty">
+
+        Loading challenges...
+
+    </div>
+
+
+    <div
+        id="challenge-list"
+        class="cards">
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     COMPLETED CHALLENGES
+===================================== -->
+
+<section id="completed" class="container">
+
+    <h2
+        class="section-title"
+        data-i18n="completed">
+
+        COMPLETED QUESTS
+
+    </h2>
+
+
+    <div
+        id="completed-list"
+        class="cards">
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     PLAYER STATS
+===================================== -->
+
+<section id="stats" class="container">
+
+    <h2
+        class="section-title"
+        data-i18n="stats">
+
+        PLAYER STATS
+
+    </h2>
+
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <h2 id="total-active">
+                0
+            </h2>
+
+            <p>
+                ACTIVE CHALLENGES
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2 id="total-completed">
+                0
+            </h2>
+
+            <p>
+                COMPLETED CHALLENGES
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2 id="total-bounty">
+                $0.00
+            </h2>
+
+            <p>
+                COMPLETED BOUNTY OFFERS
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    ⚡ CHALLENGE FORGE ⚡
+
+    <br>
+
+    Player: The Challenged
+
+    <br><br>
+
+    © 2026
+
+</footer>
+
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="global.js" defer></script>
+
+<script type="module" src="script.js"></script>
+
+
+</body>
+</html>
