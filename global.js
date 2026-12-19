@@ -1,12 +1,7 @@
-// =====================================
 // THE CHALLENGED
-// LANGUAGE & CURRENCY SYSTEM
-// =====================================
-
-// AVAILABLE LANGUAGES
+// LANGUAGE AND CURRENCY SYSTEM
 
 const translations = {
-
     en: {
         challenge: "CHALLENGE ME",
         active: "MY ACTIVE QUESTS",
@@ -18,14 +13,14 @@ const translations = {
         challenge: "DESAFÍAME",
         active: "MIS DESAFÍOS ACTIVOS",
         completed: "DESAFÍOS COMPLETADOS",
-        stats: "ESTADÍSTICAS DEL JUGADOR"
+        stats: "ESTADÍSTICAS"
     },
 
     fr: {
         challenge: "DÉFIEZ-MOI",
         active: "MES DÉFIS ACTIFS",
         completed: "DÉFIS TERMINÉS",
-        stats: "STATISTIQUES DU JOUEUR"
+        stats: "STATISTIQUES"
     },
 
     de: {
@@ -41,40 +36,37 @@ const translations = {
         completed: "完了したチャレンジ",
         stats: "プレイヤー統計"
     }
-
 };
 
-// =====================================
-// SAVED SETTINGS
-// =====================================
-
-const supportedLanguages = Object.keys(translations);
-
-const supportedCurrencies = [
-    "USD",
-    "EUR",
-    "GBP",
-    "CAD",
-    "JPY",
-    "AUD"
+const currencies = [
+    "USD", "EUR", "GBP",
+    "CAD", "JPY", "AUD"
 ];
 
-function getSavedSetting(key, allowed, fallback) {
-
+function savedSetting(key, allowed, fallback) {
     try {
         const value = localStorage.getItem(key);
-
-        return allowed.includes(value)
-            ? value
-            : fallback;
-
+        return allowed.includes(value) ? value : fallback;
     } catch {
         return fallback;
     }
 }
 
-function saveSetting(key, value) {
+let currentLanguage = savedSetting(
+    "language",
+    Object.keys(translations),
+    "en"
+);
 
+let currentCurrency = savedSetting(
+    "currency",
+    currencies,
+    "USD"
+);
+
+let requestNumber = 0;
+
+function saveSetting(key, value) {
     try {
         localStorage.setItem(key, value);
     } catch {
@@ -82,23 +74,7 @@ function saveSetting(key, value) {
     }
 }
 
-let currentLanguage = getSavedSetting(
-    "language",
-    supportedLanguages,
-    "en"
-);
-
-let currentCurrency = getSavedSetting(
-    "currency",
-    supportedCurrencies,
-    "USD"
-);
-
-let conversionRequest = 0;
-
-// =====================================
-// TRANSLATION SYSTEM
-// =====================================
+// TRANSLATION
 
 function updateLanguage() {
 
@@ -109,25 +85,21 @@ function updateLanguage() {
 
             const key = element.dataset.i18n;
 
-            const translated =
-                translations[currentLanguage]?.[key];
+            const text = translations[currentLanguage][key];
 
-            if (translated) {
-                element.textContent = translated;
+            if (text) {
+                element.textContent = text;
             }
-
         });
 
     saveSetting("language", currentLanguage);
 }
 
-// =====================================
 // CURRENCY CONVERSION
-// =====================================
 
 async function updateCurrency() {
 
-    const requestId = ++conversionRequest;
+    const requestId = ++requestNumber;
     const currency = currentCurrency;
 
     const message =
@@ -162,12 +134,7 @@ async function updateCurrency() {
             }
         }
 
-        // Ignore older requests if the visitor
-        // selected a different currency.
-
-        if (requestId !== conversionRequest) {
-            return;
-        }
+        if (requestId !== requestNumber) return;
 
         const formatter = new Intl.NumberFormat(
             currentLanguage,
@@ -182,47 +149,31 @@ async function updateCurrency() {
 
                 const amount = Number(element.dataset.usd);
 
-                if (
-                    !Number.isFinite(amount) ||
-                    amount < 0
-                ) {
-                    return;
+                if (Number.isFinite(amount) && amount >= 0) {
+                    element.textContent =
+                        formatter.format(amount * rate);
                 }
-
-                element.textContent = formatter.format(
-                    amount * rate
-                );
-
             });
 
         saveSetting("currency", currency);
 
         if (message) {
-
             message.textContent =
                 currency === "USD"
                     ? "Amounts displayed in USD."
-                    : `Estimated exchange rate dated ${rateDate}.`;
-
+                    : `Estimated rate dated ${rateDate}.`;
         }
 
     } catch (error) {
 
         console.error("Currency error:", error);
 
-        if (requestId !== conversionRequest) {
-            return;
-        }
+        if (requestId !== requestNumber) return;
 
-        // Display original USD amounts if conversion fails.
-
-        const formatter = new Intl.NumberFormat(
-            "en-US",
-            {
-                style: "currency",
-                currency: "USD"
-            }
-        );
+        const formatter = new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
 
         document.querySelectorAll("[data-usd]")
             .forEach(element => {
@@ -232,7 +183,6 @@ async function updateCurrency() {
                 if (Number.isFinite(amount) && amount >= 0) {
                     element.textContent = formatter.format(amount);
                 }
-
             });
 
         if (message) {
@@ -242,13 +192,9 @@ async function updateCurrency() {
     }
 }
 
-// Make this available to your Firebase script.
-
 window.updateChallengeCurrency = updateCurrency;
 
-// =====================================
-// INITIALIZE CONTROLS
-// =====================================
+// INITIALIZE
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -262,36 +208,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
         languageSelect.value = currentLanguage;
 
-        languageSelect.addEventListener(
-            "change",
-            () => {
+        languageSelect.addEventListener("change", () => {
 
-                currentLanguage = languageSelect.value;
+            currentLanguage = languageSelect.value;
 
-                updateLanguage();
-                updateCurrency();
-
-            }
-        );
+            updateLanguage();
+            updateCurrency();
+        });
     }
 
     if (currencySelect) {
 
         currencySelect.value = currentCurrency;
 
-        currencySelect.addEventListener(
-            "change",
-            () => {
+        currencySelect.addEventListener("change", () => {
 
-                currentCurrency = currencySelect.value;
+            currentCurrency = currencySelect.value;
 
-                updateCurrency();
-
-            }
-        );
+            updateCurrency();
+        });
     }
 
     updateLanguage();
     updateCurrency();
-
 });
