@@ -91,36 +91,74 @@ const challengeId = params.get("id");
 
 const challengeRef = doc(db,"challenges",challengeId);
 const challengeSnap = await getDoc(challengeRef);
-
 const challenge = challengeSnap.data();
+const reward = Number(challenge.reward);
+
+const bounty = Number.isFinite(reward) && reward >= 0
+    ? reward.toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD"
+      })
+    : "$0.00";
+
+const progress = Math.max(
+    0,
+    Math.min(100, Number(challenge.progress) || 0)
+);
+
+const escapeHTML = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 
 document.getElementById("challenge-card").innerHTML = `
-<h1>${challenge.title}</h1>
 
-<br>
+<h1>🎮 ${escapeHTML(challenge.title)}</h1>
 
-<h2>${challenge.game}</h2>
+<h2>${escapeHTML(challenge.game)}</h2>
 
-<br>
+<p>${escapeHTML(challenge.description)}</p>
 
-<p>${challenge.description}</p>
+<h2 style="color:#ffe600">
+    💰 BOUNTY OFFER: ${bounty}
+</h2>
 
-<br>
+<p>Difficulty: ${escapeHTML(challenge.difficulty)}</p>
 
-<div class="status">
-${challenge.status}
+<p>Status: ${escapeHTML(challenge.status)}</p>
+
+<p>Attempts: ${escapeHTML(challenge.attempts ?? 0)}</p>
+
+<h3>🎯 PROGRESS: ${progress}%</h3>
+
+<div style="
+    width:100%;
+    height:22px;
+    background:#080b19;
+    border:2px solid #ffe600;
+    border-radius:12px;
+    overflow:hidden;
+">
+    <div style="
+        height:100%;
+        width:${progress}%;
+        background:linear-gradient(90deg,#00ff85,#00e5ff);
+    "></div>
 </div>
 
-<br><br>
+<p style="color:#ffe600">
+    Challenged Player: The Challenged
+</p>
 
-<p>Difficulty: ${challenge.difficulty}</p>
-
-<p>Progress: ${challenge.progress}%</p>
-
-<p>Attempts: ${challenge.attempts}</p>
+<p>
+    Bounty amounts are proposed offers, not confirmed payments.
+</p>
 
 `;
-
 </script>
 
 </body>
