@@ -5,21 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Challenge Forge | Admin</title>
+<title>The Challenged | Admin Dashboard</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link
+href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+rel="stylesheet">
 
 <style>
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    padding: 20px;
     background: #0b1020;
     color: white;
     font-family: Arial, sans-serif;
-    padding: 20px;
 }
 
 .container {
@@ -27,15 +30,16 @@ body {
     margin: auto;
 }
 
-h1, h2 {
-    color: #00e5ff;
-}
-
 h1 {
     font-family: 'Press Start 2P', cursive;
-    font-size: clamp(18px, 3vw, 28px);
+    font-size: clamp(17px, 3vw, 28px);
     line-height: 1.8;
+    color: #00e5ff;
     text-align: center;
+}
+
+h2 {
+    color: #00e5ff;
 }
 
 .subtitle {
@@ -52,44 +56,6 @@ h1 {
     box-shadow: 0 0 20px #00e5ff44;
 }
 
-input, select {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin: 12px 0;
-    border: 2px solid #00e5ff;
-    border-radius: 8px;
-    background: #10142e;
-    color: white;
-    font-size: 16px;
-}
-
-button, .back {
-    display: inline-block;
-    padding: 12px 16px;
-    margin: 6px 4px 6px 0;
-    background: #ffe600;
-    color: black;
-    border: 0;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-button:hover, .back:hover {
-    background: #00ff85;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.danger {
-    background: #ff4477;
-}
-
 .card {
     background: #141b2d;
     border: 2px solid #00e5ff;
@@ -103,6 +69,87 @@ button:disabled {
     color: #ffe600;
 }
 
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #ffe600;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #00e5ff;
+    border-radius: 8px;
+    background: #10142e;
+    color: white;
+    font-size: 16px;
+}
+
+button,
+.back {
+    display: inline-block;
+    padding: 12px 16px;
+    margin: 6px 4px 6px 0;
+    background: #ffe600;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover,
+.back:hover {
+    background: #00ff85;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.danger {
+    background: #ff4477;
+}
+
+.status {
+    color: #00ff85;
+    font-weight: bold;
+}
+
+.bounty {
+    padding: 12px;
+    background: #382f0c;
+    color: #ffe600;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.payment-badge {
+    padding: 10px;
+    border: 1px solid #00e5ff;
+    border-radius: 8px;
+    color: #00e5ff;
+}
+
+.moderation {
+    padding: 12px;
+    background: #102a25;
+    border: 1px solid #00ff85;
+    border-radius: 8px;
+}
+
+.moderation.review {
+    background: #342910;
+    border-color: #ffe600;
+}
+
 .progress-track {
     height: 18px;
     background: #080b19;
@@ -112,16 +159,21 @@ button:disabled {
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg,#00ff85,#00e5ff);
+    background: linear-gradient(90deg, #00ff85, #00e5ff);
 }
 
-.status {
-    color: #00ff85;
-    font-weight: bold;
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-#dashboard,
-#login {
+.actions button {
+    flex: 1 1 140px;
+}
+
+#login,
+#dashboard {
     display: none;
 }
 
@@ -131,36 +183,29 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 160px), 1fr)
+    );
+    gap: 15px;
 }
 
-.actions button {
-    flex: 1 1 130px;
+.stat {
+    background: #141b2d;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
 }
 
-.moderation {
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    background: #102a25;
-    border: 1px solid #00ff85;
-}
-
-.moderation.review {
-    background: #342910;
-    border-color: #ffe600;
-}
-
-.bounty {
-    color: #ffe600;
-    font-size: 18px;
-    font-weight: bold;
+.stat strong {
+    color: #00ff85;
+    font-size: 26px;
 }
 
 @media(max-width:600px) {
+
     body {
         padding: 10px;
     }
@@ -173,6 +218,7 @@ button:disabled {
         font-size: 13px;
     }
 }
+
 </style>
 </head>
 
@@ -180,7 +226,9 @@ button:disabled {
 
 <div class="container">
 
-<a class="back" href="index.html">⬅ HOME</a>
+<a href="index.html" class="back">
+    ⬅ RETURN HOME
+</a>
 
 <h1>⚡ ADMIN DASHBOARD ⚡</h1>
 
@@ -192,6 +240,8 @@ button:disabled {
     Checking administrator login...
 </p>
 
+<!-- ADMIN LOGIN -->
+
 <section id="login" class="panel">
 
     <h2>🔐 ADMIN LOGIN</h2>
@@ -201,16 +251,16 @@ button:disabled {
         <label for="email">Email</label>
 
         <input
-            id="email"
             type="email"
+            id="email"
             required
             autocomplete="username">
 
         <label for="password">Password</label>
 
         <input
-            id="password"
             type="password"
+            id="password"
             required
             autocomplete="current-password">
 
@@ -222,6 +272,8 @@ button:disabled {
 
 </section>
 
+<!-- DASHBOARD -->
+
 <section id="dashboard">
 
     <div class="panel">
@@ -230,36 +282,54 @@ button:disabled {
 
         <p>Welcome, The Challenged!</p>
 
-        <button id="logout" type="button">
-            LOG OUT
-        </button>
-
         <button id="refresh" type="button">
             REFRESH CHALLENGES
         </button>
 
+        <button id="logout" type="button">
+            LOG OUT
+        </button>
+
     </div>
+
+    <!-- STATS -->
 
     <div class="panel">
 
         <h2>📊 DASHBOARD STATS</h2>
 
-        <p>
-            Total Challenges:
-            <strong id="total">0</strong>
-        </p>
+        <div class="stats-grid">
 
-        <p>
-            Completed:
-            <strong id="completed">0</strong>
-        </p>
+            <div class="stat">
+                <strong id="total">0</strong>
+                <p>Total</p>
+            </div>
 
-        <p>
-            In Progress:
-            <strong id="inprogress">0</strong>
-        </p>
+            <div class="stat">
+                <strong id="pending">0</strong>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat">
+                <strong id="inprogress">0</strong>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat">
+                <strong id="completed">0</strong>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat">
+                <strong id="funded">0</strong>
+                <p>Payments Received</p>
+            </div>
+
+        </div>
 
     </div>
+
+    <!-- CHALLENGES -->
 
     <div class="panel">
 
@@ -277,9 +347,7 @@ button:disabled {
 
 <script type="module">
 
-// ========================================
 // FIREBASE IMPORTS
-// ========================================
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
@@ -302,9 +370,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
-// ========================================
-// FIREBASE CONFIGURATION
-// ========================================
+// FIREBASE CONFIG
 
 const firebaseConfig = {
     apiKey: "AIzaSyC-8Zy6G6GhyoRrHByJ7HIUcJ35H9Ur-ZY",
@@ -318,25 +384,18 @@ const firebaseConfig = {
 const ADMIN_UID = "0w9qDM7J41fLybghw0clFFlvJmZ2";
 
 const app = initializeApp(firebaseConfig);
-
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// ========================================
-// PAGE ELEMENTS
-// ========================================
+// ELEMENTS
 
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
 const list = document.getElementById("challengeList");
 const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
 
-const loginButton =
-    document.getElementById("loginButton");
-
-// ========================================
-// HELPER FUNCTIONS
-// ========================================
+// HELPERS
 
 function notify(text) {
     message.textContent = text;
@@ -344,11 +403,11 @@ function notify(text) {
 
 function isAdmin() {
     return auth.currentUser !== null &&
-           auth.currentUser.uid === ADMIN_UID;
+        auth.currentUser.uid === ADMIN_UID;
 }
 
-function escapeHTML(text) {
-    return String(text ?? "").replace(
+function escapeHTML(value) {
+    return String(value ?? "").replace(
         /[&<>"']/g,
         char => ({
             "&": "&amp;",
@@ -361,28 +420,27 @@ function escapeHTML(text) {
 }
 
 function clampProgress(value) {
+    const n = Number(value);
 
-    const number = Number(value);
-
-    return Number.isFinite(number)
-        ? Math.max(0, Math.min(100, Math.round(number)))
+    return Number.isFinite(n)
+        ? Math.max(0, Math.min(100, Math.round(n)))
         : 0;
 }
 
 function money(value) {
-
     const amount = Number(value);
 
-    if (!Number.isFinite(amount) || amount < 0) {
-        return "$0.00";
-    }
-
-    return "$" + amount.toFixed(2);
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+    }).format(
+        Number.isFinite(amount) && amount >= 0
+            ? amount
+            : 0
+    );
 }
 
-// ========================================
-// LOGIN SYSTEM
-// ========================================
+// LOGIN
 
 document.getElementById("loginForm")
 .addEventListener("submit", async event => {
@@ -390,32 +448,19 @@ document.getElementById("loginForm")
     event.preventDefault();
 
     loginButton.disabled = true;
-
     notify("Signing in...");
-
-    const email =
-        document.getElementById("email").value.trim();
-
-    const password =
-        document.getElementById("password").value;
 
     try {
 
         const credential = await signInWithEmailAndPassword(
             auth,
-            email,
-            password
+            document.getElementById("email").value.trim(),
+            document.getElementById("password").value
         );
 
         if (credential.user.uid !== ADMIN_UID) {
-
-            notify(
-                "Login successful, but this account " +
-                "does not have administrator access."
-            );
-
+            notify("This account does not have admin access.");
             await signOut(auth);
-
             return;
         }
 
@@ -423,30 +468,23 @@ document.getElementById("loginForm")
 
     } catch (error) {
 
-        console.error("Login error:", error);
-
-        notify(
-            "Login failed: " + error.code
-        );
+        console.error(error);
+        notify("Login failed: " + error.code);
 
     } finally {
 
         loginButton.disabled = false;
 
     }
-
 });
 
-// ========================================
-// AUTHENTICATION STATE
-// ========================================
+// AUTH STATE
 
 onAuthStateChanged(auth, async user => {
 
     if (user && user.uid === ADMIN_UID) {
 
         login.style.display = "none";
-
         dashboard.style.display = "block";
 
         notify("");
@@ -456,127 +494,90 @@ onAuthStateChanged(auth, async user => {
     } else {
 
         dashboard.style.display = "none";
-
         login.style.display = "block";
 
         if (user) {
-
-            notify(
-                "This account is not authorized " +
-                "to access the admin dashboard."
-            );
-
-        } else if (message.textContent ===
-                   "Checking administrator login...") {
-
+            notify("This account is not an administrator.");
+        } else if (
+            message.textContent ===
+            "Checking administrator login..."
+        ) {
             notify("");
-
         }
     }
 
 }, error => {
 
-    console.error("Authentication error:", error);
-
+    notify("Authentication error: " + error.message);
     login.style.display = "block";
-
     dashboard.style.display = "none";
-
-    notify(
-        "Authentication error: " + error.message
-    );
 
 });
 
-// ========================================
 // LOGOUT
-// ========================================
 
 document.getElementById("logout")
 .addEventListener("click", async () => {
 
     try {
-
         await signOut(auth);
-
-        notify("Logged out successfully.");
-
+        notify("Logged out.");
     } catch (error) {
-
-        notify(
-            "Logout failed: " + error.message
-        );
-
+        notify("Logout failed: " + error.message);
     }
-
 });
 
-// ========================================
-// REFRESH BUTTON
-// ========================================
+// REFRESH
 
 document.getElementById("refresh")
 .addEventListener("click", loadChallenges);
 
-// ========================================
-// AUTOMATIC MODERATION
-// ========================================
+// AUTO MODERATION
 
 function checkChallenge(challenge) {
 
-    const game =
-        String(challenge.game || "").trim();
-
-    const title =
-        String(challenge.title || "").trim();
-
+    const game = String(challenge.game || "").trim();
+    const title = String(challenge.title || "").trim();
     const description =
         String(challenge.description || "").trim();
 
-    const combined =
+    const text =
         `${game} ${title} ${description}`.toLowerCase();
 
     const problems = [];
 
     if (game.length < 2) {
-        problems.push("Game name is too short");
+        problems.push("Game name too short");
     }
 
     if (title.length < 5) {
-        problems.push("Challenge title is too short");
+        problems.push("Title too short");
     }
 
     if (description.length < 15) {
         problems.push("Description needs more detail");
     }
 
-    if (/(https?:\/\/|www\.)/i.test(combined)) {
+    if (/(https?:\/\/|www\.)/i.test(text)) {
         problems.push("Contains a link");
     }
 
-    if (/(.)\1{9,}/i.test(combined)) {
+    if (/(.)\1{9,}/i.test(text)) {
         problems.push("Possible spam");
     }
 
-    if (problems.length === 0) {
-
-        return {
+    return problems.length
+        ? {
+            result: "REVIEW",
+            reason: problems.join(", ")
+        }
+        : {
             result: "PASSED",
             reason: "No basic problems detected"
         };
-
-    }
-
-    return {
-        result: "REVIEW",
-        reason: problems.join(", ")
-    };
-
 }
 
-// ========================================
-// LOAD CHALLENGES
-// ========================================
+// CHALLENGE MANAGEMENT
 
 async function loadChallenges() {
 
@@ -593,42 +594,20 @@ async function loadChallenges() {
             collection(db, "challenges")
         );
 
-        // Stop if the administrator signed out
-        // while the request was loading.
-
         if (!isAdmin()) {
             return;
         }
 
         list.replaceChildren();
 
+        let pending = 0;
         let completed = 0;
         let inprogress = 0;
+        let funded = 0;
 
         snapshot.forEach(item => {
 
             const challenge = item.data();
-
-            if (challenge.status === "Completed") {
-                completed++;
-            }
-
-            if (challenge.status === "In Progress") {
-                inprogress++;
-            }
-
-            const card = document.createElement("div");
-
-            card.className = "card";
-
-            const progress =
-                clampProgress(challenge.progress);
-
-            const moderation =
-                checkChallenge(challenge);
-
-            const published =
-                challenge.published === true;
 
             const statusOptions = [
                 "Pending",
@@ -640,14 +619,36 @@ async function loadChallenges() {
                 "Rejected"
             ];
 
-            const currentStatus =
+            const paymentOptions = [
+                "Not Funded",
+                "Payment Pending",
+                "Payment Received",
+                "Refunded"
+            ];
+
+            const status =
                 statusOptions.includes(challenge.status)
                     ? challenge.status
                     : "Pending";
 
-            // ========================================
-            // CHALLENGE CARD
-            // ========================================
+            const paymentStatus =
+                paymentOptions.includes(challenge.paymentStatus)
+                    ? challenge.paymentStatus
+                    : "Not Funded";
+
+            if (status === "Pending") pending++;
+            if (status === "Completed") completed++;
+            if (status === "In Progress") inprogress++;
+
+            if (paymentStatus === "Payment Received") {
+                funded++;
+            }
+
+            const progress = clampProgress(challenge.progress);
+            const moderation = checkChallenge(challenge);
+
+            const card = document.createElement("div");
+            card.className = "card";
 
             card.innerHTML = `
 
@@ -662,24 +663,15 @@ async function loadChallenges() {
                         ${escapeHTML(moderation.result)}
                     </strong>
 
-                    <p>
-                        ${escapeHTML(moderation.reason)}
-                    </p>
+                    <p>${escapeHTML(moderation.reason)}</p>
 
                 </div>
 
-                <h3>
-                    ${escapeHTML(challenge.title)}
-                </h3>
+                <h3>${escapeHTML(challenge.title)}</h3>
 
-                <p>
-                    🎮 Game:
-                    ${escapeHTML(challenge.game)}
-                </p>
+                <p>🎮 Game: ${escapeHTML(challenge.game)}</p>
 
-                <p>
-                    ${escapeHTML(challenge.description)}
-                </p>
+                <p>${escapeHTML(challenge.description)}</p>
 
                 <p>
                     Difficulty:
@@ -692,69 +684,49 @@ async function loadChallenges() {
                 </p>
 
                 <p class="status">
-                    Status:
-                    ${escapeHTML(currentStatus)}
+                    Challenge Status:
+                    ${escapeHTML(status)}
                 </p>
 
                 <p>
                     Published:
-                    ${published ? "YES" : "NO"}
+                    ${challenge.published === true ? "YES" : "NO"}
                 </p>
 
-                <p>
-                    Progress: ${progress}%
+                <p class="payment-badge">
+                    💳 Payment Status:
+                    ${escapeHTML(paymentStatus)}
                 </p>
+
+                <p>Progress: ${progress}%</p>
 
                 <div class="progress-track">
-
-                    <div
-                        class="progress-fill"
-                        style="width:${progress}%">
+                    <div class="progress-fill"
+                         style="width:${progress}%">
                     </div>
-
                 </div>
 
-<label>
-    💰 BOUNTY PAYMENT STATUS
-</label>
-
-<select class="payment-status">
-    <option value="Not Funded">
-        Not Funded
-    </option>
-
-    <option value="Payment Pending">
-        Payment Pending
-    </option>
-
-    <option value="Payment Received">
-        Payment Received
-    </option>
-
-    <option value="Refunded">
-        Refunded
-    </option>
-</select>
-
-                <label>
-                    Update Status
-                </label>
+                <label>🎯 UPDATE CHALLENGE STATUS</label>
 
                 <select class="status-select">
-
-                    <option value="Pending">Pending</option>
-                    <option value="Active">Active</option>
-                    <option value="Accepted">Accepted</option>
-                    <option value="In Progress">In Progress</option>
-                    <option value="Completed">Completed</option>
-                    <option value="Failed">Failed</option>
-                    <option value="Rejected">Rejected</option>
-
+                    ${statusOptions.map(option =>
+                        `<option value="${option}">
+                            ${option}
+                        </option>`
+                    ).join("")}
                 </select>
 
-                <label>
-                    Progress Percentage (0-100)
-                </label>
+                <label>💰 BOUNTY PAYMENT STATUS</label>
+
+                <select class="payment-status">
+                    ${paymentOptions.map(option =>
+                        `<option value="${option}">
+                            ${option}
+                        </option>`
+                    ).join("")}
+                </select>
+
+                <label>📊 PROGRESS (0-100)</label>
 
                 <input
                     class="progress-input"
@@ -766,38 +738,33 @@ async function loadChallenges() {
 
                 <div class="actions">
 
-                    <button
-                        type="button"
-                        class="save">
+                    <button type="button" class="save">
                         SAVE CHANGES
                     </button>
 
-                    <button
-                        type="button"
-                        class="delete danger">
+                    <button type="button" class="delete danger">
                         DELETE
                     </button>
 
                 </div>
-
             `;
 
-            // ========================================
-            // DEFAULT STATUS
-            // ========================================
-
             card.querySelector(".status-select").value =
-                currentStatus;
+                status;
 
-            // ========================================
+            card.querySelector(".payment-status").value =
+                paymentStatus;
+
             // SAVE CHANGES
-            // ========================================
 
             card.querySelector(".save")
             .addEventListener("click", async () => {
 
-                const status =
+                const newStatus =
                     card.querySelector(".status-select").value;
+
+                const newPaymentStatus =
+                    card.querySelector(".payment-status").value;
 
                 const input =
                     card.querySelector(".progress-input");
@@ -810,22 +777,37 @@ async function loadChallenges() {
                     value < 0 ||
                     value > 100
                 ) {
-
                     notify(
-                        "Progress must be a whole number " +
-                        "between 0 and 100."
+                        "Progress must be a whole number from 0 to 100."
                     );
-
                     return;
                 }
 
                 if (!isAdmin()) {
+                    notify("Administrator access required.");
+                    return;
+                }
 
-                    notify(
-                        "Administrator access required."
+                // The status controls public visibility.
+                const shouldPublish =
+                    !["Pending", "Rejected"].includes(newStatus);
+
+                // Payment Received is an admin-entered record.
+                // It is NOT automatic payment verification.
+
+                if (
+                    newPaymentStatus === "Payment Received" &&
+                    paymentStatus !== "Payment Received"
+                ) {
+
+                    const verified = confirm(
+                        "Have you personally verified this payment " +
+                        "in your Cash App or Venmo transaction history?"
                     );
 
-                    return;
+                    if (!verified) {
+                        return;
+                    }
                 }
 
                 const button =
@@ -833,35 +815,25 @@ async function loadChallenges() {
 
                 button.disabled = true;
 
-                // Automatically publish accepted quests.
-                // Pending and Rejected stay hidden.
-
-                const shouldPublish =
-                    !["Pending", "Rejected"].includes(status);
-
                 try {
 
                     await updateDoc(
                         doc(db, "challenges", item.id),
                         {
-                            status: status,
+                            status: newStatus,
                             progress: value,
-                            published: shouldPublish
+                            published: shouldPublish,
+                            paymentStatus: newPaymentStatus
                         }
                     );
 
-                    notify(
-                        "Challenge updated successfully!"
-                    );
+                    notify("Challenge updated successfully!");
 
                     await loadChallenges();
 
                 } catch (error) {
 
-                    console.error(
-                        "Update error:",
-                        error
-                    );
+                    console.error(error);
 
                     notify(
                         "Update failed: " + error.message
@@ -872,22 +844,15 @@ async function loadChallenges() {
                     button.disabled = false;
 
                 }
-
             });
 
-            // ========================================
             // DELETE CHALLENGE
-            // ========================================
 
             card.querySelector(".delete")
             .addEventListener("click", async () => {
 
                 if (!isAdmin()) {
-
-                    notify(
-                        "Administrator access required."
-                    );
-
+                    notify("Administrator access required.");
                     return;
                 }
 
@@ -908,18 +873,13 @@ async function loadChallenges() {
                         doc(db, "challenges", item.id)
                     );
 
-                    notify(
-                        "Challenge deleted successfully."
-                    );
+                    notify("Challenge deleted.");
 
                     await loadChallenges();
 
                 } catch (error) {
 
-                    console.error(
-                        "Delete error:",
-                        error
-                    );
+                    console.error(error);
 
                     notify(
                         "Delete failed: " + error.message
@@ -930,19 +890,16 @@ async function loadChallenges() {
                     button.disabled = false;
 
                 }
-
             });
 
             list.appendChild(card);
-
         });
-
-        // ========================================
-        // DASHBOARD STATS
-        // ========================================
 
         document.getElementById("total").textContent =
             snapshot.size;
+
+        document.getElementById("pending").textContent =
+            pending;
 
         document.getElementById("completed").textContent =
             completed;
@@ -950,29 +907,21 @@ async function loadChallenges() {
         document.getElementById("inprogress").textContent =
             inprogress;
 
+        document.getElementById("funded").textContent =
+            funded;
+
         if (snapshot.empty) {
-
-            list.textContent =
-                "No challenges submitted yet.";
-
+            list.textContent = "No challenges submitted yet.";
         }
 
     } catch (error) {
 
-        console.error(
-            "Firebase loading error:",
-            error
-        );
+        console.error(error);
 
-        list.textContent =
-            "Unable to load challenges.";
+        list.textContent = "Unable to load challenges.";
 
-        notify(
-            "Firebase error: " + error.message
-        );
-
+        notify("Firebase error: " + error.message);
     }
-
 }
 
 </script>
