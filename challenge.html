@@ -1,46 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Challenge Details</title>
+<title>The Challenged | Challenge Details</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link
+href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+rel="stylesheet">
 
 <style>
 
-body{
-    background:#0b1020;
-    color:white;
-    font-family:'Press Start 2P', cursive;
-    padding:20px;
+* {
+    box-sizing: border-box;
 }
 
-.container{
-    max-width:900px;
-    margin:auto;
+body {
+    margin: 0;
+    background: #0b1020;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
 }
 
-.card{
-    background:#141b2d;
-    border-radius:15px;
-    padding:30px;
-    border:2px solid #00f5ff;
+.container {
+    max-width: 900px;
+    margin: auto;
 }
 
-.back{
-    color:#ffe600;
-    text-decoration:none;
+h1 {
+    color: #00e5ff;
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.8;
+    font-size: clamp(16px, 3vw, 28px);
+    overflow-wrap: anywhere;
 }
 
-.status{
-    display:inline-block;
-    margin-top:15px;
-    background:#00ff88;
-    color:black;
-    padding:10px;
-    border-radius:10px;
+h2 {
+    color: #00e5ff;
+}
+
+.card {
+    margin-top: 30px;
+    background: #141b2d;
+    border-radius: 15px;
+    padding: 30px;
+    border: 2px solid #00f5ff;
+    overflow-wrap: anywhere;
+}
+
+.back {
+    display: inline-block;
+    color: #ffe600;
+    text-decoration: none;
+    padding: 12px 0;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 15px;
+    background: #00ff88;
+    color: black;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.bounty {
+    padding: 20px;
+    margin: 20px 0;
+    background: #382f0c;
+    border: 2px solid #ffe600;
+    border-radius: 12px;
+    color: #ffe600;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.payment {
+    background: #102739;
+    border: 2px solid #00e5ff;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.progress-track {
+    height: 22px;
+    background: #080b19;
+    border: 2px solid #ffe600;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#00ff85,#00e5ff);
+}
+
+.notice {
+    color: #aab6ce;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media(max-width:600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .bounty {
+        font-size: 18px;
+    }
 }
 
 </style>
@@ -51,13 +128,11 @@ body{
 <div class="container">
 
 <a href="index.html" class="back">
-⬅ Back to Challenge Forge
+    ⬅ BACK TO CHALLENGE FORGE
 </a>
 
-<br><br>
-
 <div id="challenge-card" class="card">
-Loading...
+    Loading challenge...
 </div>
 
 </div>
@@ -68,125 +143,211 @@ import { initializeApp }
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 
 import {
-getFirestore,
-doc,
-getDoc
+    getFirestore,
+    doc,
+    getDoc
 }
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC-8Zy6G6GhyoRrHByJ7HIUcJ35H9Ur-ZY",
-  authDomain: "challenge-forge-a4eed.firebaseapp.com",
-  projectId: "challenge-forge-a4eed",
-  storageBucket: "challenge-forge-a4eed.firebasestorage.app",
-  messagingSenderId: "127857551351",
-  appId: "1:127857551351:web:4e171f47d11e40d82170f2"
+    apiKey: "AIzaSyC-8Zy6G6GhyoRrHByJ7HIUcJ35H9Ur-ZY",
+    authDomain: "challenge-forge-a4eed.firebaseapp.com",
+    projectId: "challenge-forge-a4eed",
+    storageBucket: "challenge-forge-a4eed.firebasestorage.app",
+    messagingSenderId: "127857551351",
+    appId: "1:127857551351:web:4e171f47d11e40d82170f2"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const params = new URLSearchParams(window.location.search);
+const challengeCard =
+    document.getElementById("challenge-card");
+
+const params =
+    new URLSearchParams(window.location.search);
+
 const challengeId = params.get("id");
 
-const challengeCard = document.getElementById("challenge-card");
-
-if (!challengeId) {
-    challengeCard.textContent = "No challenge was selected.";
-    throw new Error("Missing challenge ID");
+function escapeHTML(value) {
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]
+    );
 }
 
-let challenge;
+function money(value) {
 
-try {
-    const challengeRef = doc(db, "challenges", challengeId);
-    const challengeSnap = await getDoc(challengeRef);
+    const amount = Number(value);
 
-    if (!challengeSnap.exists()) {
-        challengeCard.textContent = "Challenge not found.";
-        throw new Error("Challenge not found");
-    }
-
-    challenge = challengeSnap.data();
-
-} catch (error) {
-    console.error("Error loading challenge:", error);
-
-    if (challengeCard.textContent === "Loading...") {
-        challengeCard.textContent =
-            "Unable to load this challenge. Please return home.";
-    }
-
-    throw error;
-}
-
-const reward = Number(challenge.reward);
-
-const bounty = Number.isFinite(reward) && reward >= 0
-    ? reward.toLocaleString("en-US", {
+    return new Intl.NumberFormat("en-US", {
         style: "currency",
         currency: "USD"
-      })
-    : "$0.00";
+    }).format(
+        Number.isFinite(amount) && amount >= 0
+            ? amount
+            : 0
+    );
+}
 
-const progress = Math.max(
-    0,
-    Math.min(100, Number(challenge.progress) || 0)
-);
+function clampProgress(value) {
 
-const escapeHTML = value =>
-    String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+    const number = Number(value);
 
-document.getElementById("challenge-card").innerHTML = `
+    return Number.isFinite(number)
+        ? Math.max(0, Math.min(100, Math.round(number)))
+        : 0;
+}
 
-<h1>🎮 ${escapeHTML(challenge.title)}</h1>
+async function loadChallenge() {
 
-<h2>${escapeHTML(challenge.game)}</h2>
+    if (!challengeId) {
+        challengeCard.textContent =
+            "No challenge was selected.";
+        return;
+    }
 
-<p>${escapeHTML(challenge.description)}</p>
+    try {
 
-<h2 style="color:#ffe600">
-    💰 BOUNTY OFFER: ${bounty}
-</h2>
+        const challengeRef =
+            doc(db, "challenges", challengeId);
 
-<p>Difficulty: ${escapeHTML(challenge.difficulty)}</p>
+        const challengeSnap =
+            await getDoc(challengeRef);
 
-<p>Status: ${escapeHTML(challenge.status)}</p>
+        if (!challengeSnap.exists()) {
+            challengeCard.textContent =
+                "Challenge not found.";
+            return;
+        }
 
-<p>Attempts: ${escapeHTML(challenge.attempts ?? 0)}</p>
+        const challenge = challengeSnap.data();
 
-<h3>🎯 PROGRESS: ${progress}%</h3>
+        // Only show published challenges publicly.
 
-<div style="
-    width:100%;
-    height:22px;
-    background:#080b19;
-    border:2px solid #ffe600;
-    border-radius:12px;
-    overflow:hidden;
-">
-    <div style="
-        height:100%;
-        width:${progress}%;
-        background:linear-gradient(90deg,#00ff85,#00e5ff);
-    "></div>
-</div>
+        if (challenge.published !== true) {
+            challengeCard.textContent =
+                "This challenge is not publicly available.";
+            return;
+        }
 
-<p style="color:#ffe600">
-    Challenged Player: The Challenged
-</p>
+        const progress =
+            clampProgress(challenge.progress);
 
-<p>
-    Bounty amounts are proposed offers, not confirmed payments.
-</p>
+        const bounty =
+            money(challenge.reward);
 
-`;
+        const paymentStatusOptions = [
+            "Not Funded",
+            "Payment Pending",
+            "Payment Received",
+            "Refunded"
+        ];
+
+        const paymentStatus =
+            paymentStatusOptions.includes(challenge.paymentStatus)
+                ? challenge.paymentStatus
+                : "Not Funded";
+
+        challengeCard.innerHTML = `
+
+            <h1>
+                🎮 ${escapeHTML(challenge.title)}
+            </h1>
+
+            <h2>
+                ${escapeHTML(challenge.game)}
+            </h2>
+
+            <p>
+                ${escapeHTML(challenge.description)}
+            </p>
+
+            <div class="bounty">
+
+                💰 PROPOSED BOUNTY
+
+                <br>
+
+                ${bounty}
+
+            </div>
+
+            <div class="payment">
+
+                <h3>💳 PAYMENT STATUS</h3>
+
+                <p>
+                    ${escapeHTML(paymentStatus)}
+                </p>
+
+            </div>
+
+            <p>
+                Difficulty:
+                ${escapeHTML(challenge.difficulty)}
+            </p>
+
+            <p>
+                Status:
+                <span class="status">
+                    ${escapeHTML(challenge.status || "Active")}
+                </span>
+            </p>
+
+            <p>
+                Attempts:
+                ${escapeHTML(challenge.attempts ?? 0)}
+            </p>
+
+            <h3>
+                🎯 PROGRESS: ${progress}%
+            </h3>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    style="width:${progress}%">
+                </div>
+
+            </div>
+
+            <p style="color:#ffe600">
+                PLAYER: THE CHALLENGED
+            </p>
+
+            <p class="notice">
+                Bounties are proposed amounts until actual
+                payment is received and verified.
+
+                Challenge completion does not automatically
+                confirm payment or payout.
+            </p>
+
+        `;
+
+    } catch (error) {
+
+        console.error(
+            "Error loading challenge:",
+            error
+        );
+
+        challengeCard.textContent =
+            "Unable to load this challenge. Please return home.";
+
+    }
+}
+
+loadChallenge();
+
 </script>
 
 </body>
