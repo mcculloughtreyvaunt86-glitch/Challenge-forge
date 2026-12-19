@@ -89,9 +89,37 @@ const db = getFirestore(app);
 const params = new URLSearchParams(window.location.search);
 const challengeId = params.get("id");
 
-const challengeRef = doc(db,"challenges",challengeId);
-const challengeSnap = await getDoc(challengeRef);
-const challenge = challengeSnap.data();
+const challengeCard = document.getElementById("challenge-card");
+
+if (!challengeId) {
+    challengeCard.textContent = "No challenge was selected.";
+    throw new Error("Missing challenge ID");
+}
+
+let challenge;
+
+try {
+    const challengeRef = doc(db, "challenges", challengeId);
+    const challengeSnap = await getDoc(challengeRef);
+
+    if (!challengeSnap.exists()) {
+        challengeCard.textContent = "Challenge not found.";
+        throw new Error("Challenge not found");
+    }
+
+    challenge = challengeSnap.data();
+
+} catch (error) {
+    console.error("Error loading challenge:", error);
+
+    if (challengeCard.textContent === "Loading...") {
+        challengeCard.textContent =
+            "Unable to load this challenge. Please return home.";
+    }
+
+    throw error;
+}
+
 const reward = Number(challenge.reward);
 
 const bounty = Number.isFinite(reward) && reward >= 0
