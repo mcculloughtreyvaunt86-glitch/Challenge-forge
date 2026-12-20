@@ -72,12 +72,11 @@ h2 {
 label {
     display: block;
     margin-top: 15px;
-    font-weight: bold;
     color: #ffe600;
+    font-weight: bold;
 }
 
-input,
-select {
+input, select {
     display: block;
     width: 100%;
     padding: 12px;
@@ -89,8 +88,7 @@ select {
     font-size: 16px;
 }
 
-button,
-.back {
+button, .back {
     display: inline-block;
     padding: 12px 16px;
     margin: 6px 4px 6px 0;
@@ -103,13 +101,12 @@ button,
     text-decoration: none;
 }
 
-button:hover,
-.back:hover {
+button:hover, .back:hover {
     background: #00ff85;
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: .5;
     cursor: not-allowed;
 }
 
@@ -159,7 +156,36 @@ button:disabled {
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #00ff85, #00e5ff);
+    background: linear-gradient(90deg,#00ff85,#00e5ff);
+}
+
+.proof-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #102039;
+    border: 2px solid #00e5ff;
+    border-radius: 12px;
+}
+
+.proof-preview {
+    display: none;
+    max-width: 100%;
+    max-height: 350px;
+    margin-top: 15px;
+    border: 2px solid #00e5ff;
+    border-radius: 10px;
+}
+
+.proof-link {
+    color: #00e5ff;
+    display: inline-block;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.upload-message {
+    color: #00ff85;
+    line-height: 1.6;
 }
 
 .actions {
@@ -185,10 +211,8 @@ button:disabled {
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 160px), 1fr)
-    );
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%,160px),1fr));
     gap: 15px;
 }
 
@@ -205,12 +229,13 @@ button:disabled {
 }
 
 @media(max-width:600px) {
-
     body {
         padding: 10px;
     }
 
-    .panel {
+    .panel,
+    .card,
+    .proof-section {
         padding: 15px;
     }
 
@@ -226,7 +251,7 @@ button:disabled {
 
 <div class="container">
 
-<a href="index.html" class="back">
+<a class="back" href="index.html">
     ⬅ RETURN HOME
 </a>
 
@@ -240,8 +265,6 @@ button:disabled {
     Checking administrator login...
 </p>
 
-<!-- ADMIN LOGIN -->
-
 <section id="login" class="panel">
 
     <h2>🔐 ADMIN LOGIN</h2>
@@ -249,20 +272,18 @@ button:disabled {
     <form id="loginForm">
 
         <label for="email">Email</label>
-
         <input
-            type="email"
             id="email"
-            required
-            autocomplete="username">
+            type="email"
+            autocomplete="username"
+            required>
 
         <label for="password">Password</label>
-
         <input
-            type="password"
             id="password"
-            required
-            autocomplete="current-password">
+            type="password"
+            autocomplete="current-password"
+            required>
 
         <button id="loginButton" type="submit">
             LOGIN
@@ -271,8 +292,6 @@ button:disabled {
     </form>
 
 </section>
-
-<!-- DASHBOARD -->
 
 <section id="dashboard">
 
@@ -283,7 +302,7 @@ button:disabled {
         <p>Welcome, The Challenged!</p>
 
         <button id="refresh" type="button">
-            REFRESH CHALLENGES
+            REFRESH
         </button>
 
         <button id="logout" type="button">
@@ -291,8 +310,6 @@ button:disabled {
         </button>
 
     </div>
-
-    <!-- STATS -->
 
     <div class="panel">
 
@@ -329,8 +346,6 @@ button:disabled {
 
     </div>
 
-    <!-- CHALLENGES -->
-
     <div class="panel">
 
         <h2>🎯 ALL CHALLENGES</h2>
@@ -347,18 +362,20 @@ button:disabled {
 
 <script type="module">
 
-// FIREBASE IMPORTS
+// ========================================
+// FIREBASE
+// ========================================
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 
 import {
     getAuth,
     signInWithEmailAndPassword,
     signOut,
     onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+} from
+"https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
 
 import {
     getFirestore,
@@ -367,10 +384,8 @@ import {
     doc,
     updateDoc,
     deleteDoc
-}
-from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
-
-// FIREBASE CONFIG
+} from
+"https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyC-8Zy6G6GhyoRrHByJ7HIUcJ35H9Ur-ZY",
@@ -383,19 +398,33 @@ const firebaseConfig = {
 
 const ADMIN_UID = "0w9qDM7J41fLybghw0clFFlvJmZ2";
 
+// ========================================
+// CLOUDINARY CONFIGURATION
+// ========================================
+
+// Replace YOUR_CLOUD_NAME with your actual Cloud Name.
+// Do not put your Cloudinary API secret here.
+
+const CLOUD_NAME = "Treyvaunt McCullough";
+
+// Use the exact name copied from Cloudinary.
+
+const UPLOAD_PRESET = "Challenge proof";
+
+// ========================================
+// INITIALIZE
+// ========================================
+
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
 const db = getFirestore(app);
-
-// ELEMENTS
 
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
 const list = document.getElementById("challengeList");
 const message = document.getElementById("message");
 const loginButton = document.getElementById("loginButton");
-
-// HELPERS
 
 function notify(text) {
     message.textContent = text;
@@ -440,7 +469,19 @@ function money(value) {
     );
 }
 
+function validProofURL(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" &&
+               url.href.length <= 2000;
+    } catch {
+        return false;
+    }
+}
+
+// ========================================
 // LOGIN
+// ========================================
 
 document.getElementById("loginForm")
 .addEventListener("submit", async event => {
@@ -451,7 +492,6 @@ document.getElementById("loginForm")
     notify("Signing in...");
 
     try {
-
         const credential = await signInWithEmailAndPassword(
             auth,
             document.getElementById("email").value.trim(),
@@ -459,40 +499,32 @@ document.getElementById("loginForm")
         );
 
         if (credential.user.uid !== ADMIN_UID) {
-            notify("This account does not have admin access.");
             await signOut(auth);
+            notify("This account does not have admin access.");
             return;
         }
 
         document.getElementById("password").value = "";
 
     } catch (error) {
-
         console.error(error);
         notify("Login failed: " + error.code);
 
     } finally {
-
         loginButton.disabled = false;
-
     }
 });
-
-// AUTH STATE
 
 onAuthStateChanged(auth, async user => {
 
     if (user && user.uid === ADMIN_UID) {
-
         login.style.display = "none";
         dashboard.style.display = "block";
 
         notify("");
-
         await loadChallenges();
 
     } else {
-
         dashboard.style.display = "none";
         login.style.display = "block";
 
@@ -507,14 +539,11 @@ onAuthStateChanged(auth, async user => {
     }
 
 }, error => {
-
-    notify("Authentication error: " + error.message);
+    console.error(error);
     login.style.display = "block";
     dashboard.style.display = "none";
-
+    notify("Authentication error: " + error.message);
 });
-
-// LOGOUT
 
 document.getElementById("logout")
 .addEventListener("click", async () => {
@@ -522,17 +551,18 @@ document.getElementById("logout")
     try {
         await signOut(auth);
         notify("Logged out.");
+
     } catch (error) {
         notify("Logout failed: " + error.message);
     }
 });
 
-// REFRESH
-
 document.getElementById("refresh")
 .addEventListener("click", loadChallenges);
 
-// AUTO MODERATION
+// ========================================
+// AUTOMATIC MODERATION
+// ========================================
 
 function checkChallenge(challenge) {
 
@@ -577,7 +607,84 @@ function checkChallenge(challenge) {
         };
 }
 
-// CHALLENGE MANAGEMENT
+// ========================================
+// CLOUDINARY IMAGE UPLOAD
+// ========================================
+
+async function uploadImage(file) {
+
+    const allowed = [
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+    ];
+
+    if (!allowed.includes(file.type)) {
+        throw new Error(
+            "Only PNG, JPG and WebP screenshots are supported."
+        );
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        throw new Error(
+            "Screenshot must be smaller than 5 MB."
+        );
+    }
+
+    if (
+        !CLOUD_NAME ||
+        CLOUD_NAME === "YOUR_CLOUD_NAME"
+    ) {
+        throw new Error(
+            "Add your Cloudinary Cloud Name first."
+        );
+    }
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    formData.append(
+        "upload_preset",
+        UPLOAD_PRESET
+    );
+
+    const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${
+            encodeURIComponent(CLOUD_NAME)
+        }/image/upload`,
+        {
+            method: "POST",
+            body: formData
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.error?.message ||
+            "Image upload failed."
+        );
+    }
+
+    const url = new URL(result.secure_url);
+
+    if (
+        url.protocol !== "https:" ||
+        url.hostname !== "res.cloudinary.com"
+    ) {
+        throw new Error(
+            "Cloudinary returned an invalid image URL."
+        );
+    }
+
+    return url.href;
+}
+
+// ========================================
+// LOAD CHALLENGES
+// ========================================
 
 async function loadChallenges() {
 
@@ -594,9 +701,7 @@ async function loadChallenges() {
             collection(db, "challenges")
         );
 
-        if (!isAdmin()) {
-            return;
-        }
+        if (!isAdmin()) return;
 
         list.replaceChildren();
 
@@ -626,10 +731,8 @@ async function loadChallenges() {
                 "Refunded"
             ];
 
-            const status =
-                statusOptions.includes(challenge.status)
-                    ? challenge.status
-                    : "Pending";
+            const status = statusOptions.includes(challenge.status)
+                ? challenge.status : "Pending";
 
             const paymentStatus =
                 paymentOptions.includes(challenge.paymentStatus)
@@ -654,8 +757,7 @@ async function loadChallenges() {
 
                 <div class="moderation ${
                     moderation.result === "REVIEW"
-                        ? "review"
-                        : ""
+                        ? "review" : ""
                 }">
 
                     <strong>
@@ -663,7 +765,9 @@ async function loadChallenges() {
                         ${escapeHTML(moderation.result)}
                     </strong>
 
-                    <p>${escapeHTML(moderation.reason)}</p>
+                    <p>
+                        ${escapeHTML(moderation.reason)}
+                    </p>
 
                 </div>
 
@@ -684,8 +788,7 @@ async function loadChallenges() {
                 </p>
 
                 <p class="status">
-                    Challenge Status:
-                    ${escapeHTML(status)}
+                    Status: ${escapeHTML(status)}
                 </p>
 
                 <p>
@@ -701,12 +804,13 @@ async function loadChallenges() {
                 <p>Progress: ${progress}%</p>
 
                 <div class="progress-track">
-                    <div class="progress-fill"
-                         style="width:${progress}%">
+                    <div
+                        class="progress-fill"
+                        style="width:${progress}%">
                     </div>
                 </div>
 
-                <label>🎯 UPDATE CHALLENGE STATUS</label>
+                <label>🎯 CHALLENGE STATUS</label>
 
                 <select class="status-select">
                     ${statusOptions.map(option =>
@@ -736,201 +840,365 @@ async function loadChallenges() {
                     step="1"
                     value="${progress}">
 
-<h3>📸 COMPLETION PROOF</h3>
+                <div class="proof-section">
 
-<label>Proof Type</label>
+                    <h3>📸 COMPLETION PROOF</h3>
 
-<select class="proof-type">
-    <option value="image">Screenshot</option>
-    <option value="video">Video</option>
-</select>
+                    <label>Choose Screenshot</label>
 
-<label>Screenshot or Video URL</label>
+                    <input
+                        class="proof-file"
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp">
 
-<input
-    type="url"
-    class="proof-url"
-    placeholder="https://example.com/proof"
-    value="">
+                    <img
+                        class="proof-preview"
+                        alt="Screenshot preview">
 
-<p class="proof-state">
-    Proof Status: ${escapeHTML(challenge.proofStatus || "Not Submitted")}
-</p>
+                    <p
+                        class="upload-message"
+                        aria-live="polite">
+                    </p>
 
-<button type="button" class="submit-proof">
-    📸 SUBMIT PROOF
-</button>
+                    <label>Proof Type</label>
 
-<button type="button" class="verify-proof">
-    ✅ VERIFY COMPLETION
-</button>
+                    <select class="proof-type">
+                        <option value="image">Screenshot</option>
+                        <option value="video">Video</option>
+                    </select>
+
+                    <label>Or Paste Screenshot / Video URL</label>
+
+                    <input
+                        class="proof-url"
+                        type="url"
+                        placeholder="https://example.com/proof">
+
+                    <p class="proof-state">
+                        Proof Status:
+                        ${escapeHTML(
+                            challenge.proofStatus || "Not Submitted"
+                        )}
+                    </p>
+
+                    <div class="existing-proof"></div>
+
+                    <button
+                        class="submit-proof"
+                        type="button">
+                        📸 SUBMIT PROOF
+                    </button>
+
+                    <button
+                        class="verify-proof"
+                        type="button">
+                        ✅ VERIFY COMPLETION
+                    </button>
+
+                </div>
 
                 <div class="actions">
 
-                    <button type="button" class="save">
+                    <button
+                        class="save"
+                        type="button">
                         SAVE CHANGES
                     </button>
 
-                    <button type="button" class="delete danger">
+                    <button
+                        class="delete danger"
+                        type="button">
                         DELETE
                     </button>
 
                 </div>
             `;
 
-const proofType = card.querySelector(".proof-type");
-const proofURL = card.querySelector(".proof-url");
+            // ========================================
+            // ELEMENTS
+            // ========================================
 
-proofURL.value = challenge.proofURL || "";
+            const statusSelect =
+                card.querySelector(".status-select");
 
-proofType.value =
-    challenge.proofType === "video" ? "video" : "image";
-            
-            card.querySelector(".status-select").value =
-                status;
+            const paymentSelect =
+                card.querySelector(".payment-status");
 
-            card.querySelector(".payment-status").value =
-                paymentStatus;
+            const progressInput =
+                card.querySelector(".progress-input");
 
-// =====================================
-// COMPLETION PROOF
-// =====================================
+            const proofFile =
+                card.querySelector(".proof-file");
 
-function validProofURL(value) {
-    try {
-        const url = new URL(value);
-        return url.protocol === "https:";
-    } catch {
-        return false;
-    }
-}
+            const proofPreview =
+                card.querySelector(".proof-preview");
 
-card.querySelector(".submit-proof")
-.addEventListener("click", async () => {
+            const proofURL =
+                card.querySelector(".proof-url");
 
-    if (!isAdmin()) {
-        notify("Administrator access required.");
-        return;
-    }
+            const proofType =
+                card.querySelector(".proof-type");
 
-    const url = proofURL.value.trim();
-    const type = proofType.value;
+            const uploadMessage =
+                card.querySelector(".upload-message");
 
-    if (!validProofURL(url) || url.length > 2000) {
-        notify("Enter a valid HTTPS proof link.");
-        return;
-    }
+            const existingProof =
+                card.querySelector(".existing-proof");
 
-    const button = card.querySelector(".submit-proof");
-    button.disabled = true;
+            statusSelect.value = status;
+            paymentSelect.value = paymentStatus;
 
-    try {
+            proofURL.value = challenge.proofURL || "";
 
-        await updateDoc(
-            doc(db, "challenges", item.id),
-            {
-                proofURL: url,
-                proofType: type,
-                proofStatus: "Submitted"
+            proofType.value =
+                challenge.proofType === "video"
+                    ? "video" : "image";
+
+            // ========================================
+            // EXISTING PROOF LINK
+            // ========================================
+
+            if (validProofURL(challenge.proofURL || "")) {
+
+                const link = document.createElement("a");
+
+                link.href = challenge.proofURL;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.className = "proof-link";
+                link.textContent = "🔍 VIEW CURRENT PROOF";
+
+                existingProof.appendChild(link);
             }
-        );
 
-        notify("Completion proof submitted!");
+            // ========================================
+            // PICTURE PREVIEW
+            // ========================================
 
-        await loadChallenges();
+            let previewObjectURL = null;
 
-    } catch (error) {
+            proofFile.addEventListener("change", () => {
 
-        console.error(error);
-        notify("Proof submission failed: " + error.message);
+                if (previewObjectURL) {
+                    URL.revokeObjectURL(previewObjectURL);
+                    previewObjectURL = null;
+                }
 
-    } finally {
+                proofPreview.style.display = "none";
+                proofPreview.removeAttribute("src");
 
-        button.disabled = false;
+                const file = proofFile.files[0];
 
-    }
-});
+                if (!file) {
+                    uploadMessage.textContent = "";
+                    return;
+                }
 
-// =====================================
-// VERIFY COMPLETION
-// =====================================
+                if (![
+                    "image/png",
+                    "image/jpeg",
+                    "image/webp"
+                ].includes(file.type)) {
 
-card.querySelector(".verify-proof")
-.addEventListener("click", async () => {
+                    uploadMessage.textContent =
+                        "Only PNG, JPG and WebP pictures are supported.";
 
-    if (!isAdmin()) {
-        notify("Administrator access required.");
-        return;
-    }
+                    proofFile.value = "";
+                    return;
+                }
 
-    const url = String(challenge.proofURL || "");
+                if (file.size > 5 * 1024 * 1024) {
 
-    if (
-        !validProofURL(url) ||
-        challenge.proofStatus !== "Submitted"
-    ) {
-        notify("Submit valid proof before verifying completion.");
-        return;
-    }
+                    uploadMessage.textContent =
+                        "Screenshot must be under 5 MB.";
 
-    if (!confirm(
-        "Have you opened and reviewed the proof and confirmed that all challenge requirements were met?"
-    )) {
-        return;
-    }
+                    proofFile.value = "";
+                    return;
+                }
 
-    const button = card.querySelector(".verify-proof");
-    button.disabled = true;
+                previewObjectURL = URL.createObjectURL(file);
 
-    try {
+                proofPreview.src = previewObjectURL;
+                proofPreview.style.display = "block";
 
-        await updateDoc(
-            doc(db, "challenges", item.id),
-            {
-                proofStatus: "Verified",
-                status: "Completed",
-                progress: 100,
-                published: true
-            }
-        );
+                uploadMessage.textContent =
+                    "Screenshot ready. Click Submit Proof.";
+            });
 
-        notify("Challenge completion verified!");
+            // ========================================
+            // SUBMIT PROOF
+            // ========================================
 
-        await loadChallenges();
+            card.querySelector(".submit-proof")
+            .addEventListener("click", async () => {
 
-    } catch (error) {
+                if (!isAdmin()) {
+                    notify("Administrator access required.");
+                    return;
+                }
 
-        console.error(error);
+                const button =
+                    card.querySelector(".submit-proof");
 
-        notify(
-            "Verification failed: " + error.message
-        );
+                button.disabled = true;
 
-    } finally {
+                try {
 
-        button.disabled = false;
+                    let finalURL;
+                    let finalType;
 
-    }
-});
-            
+                    const file = proofFile.files[0];
+
+                    if (file) {
+
+                        uploadMessage.textContent =
+                            "Uploading screenshot...";
+
+                        finalURL = await uploadImage(file);
+                        finalType = "image";
+
+                    } else {
+
+                        finalURL = proofURL.value.trim();
+                        finalType = proofType.value;
+
+                        if (!validProofURL(finalURL)) {
+                            throw new Error(
+                                "Choose a picture or enter a valid HTTPS URL."
+                            );
+                        }
+                    }
+
+                    await updateDoc(
+                        doc(db, "challenges", item.id),
+                        {
+                            proofURL: finalURL,
+                            proofType: finalType,
+                            proofStatus: "Submitted",
+
+                            // New proof requires review.
+                            status: status === "Completed"
+                                ? "In Progress"
+                                : status,
+
+                            progress: status === "Completed"
+                                ? 0
+                                : progress,
+
+                            published:
+                                !["Pending", "Rejected"].includes(
+                                    status === "Completed"
+                                        ? "In Progress"
+                                        : status
+                                )
+                        }
+                    );
+
+                    notify("Completion proof submitted!");
+
+                    uploadMessage.textContent =
+                        "Proof saved successfully.";
+
+                    if (previewObjectURL) {
+                        URL.revokeObjectURL(previewObjectURL);
+                        previewObjectURL = null;
+                    }
+
+                    await loadChallenges();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    uploadMessage.textContent =
+                        "Upload failed: " + error.message;
+
+                    notify("Proof submission failed.");
+
+                } finally {
+
+                    button.disabled = false;
+
+                }
+            });
+
+            // ========================================
+            // VERIFY COMPLETION
+            // ========================================
+
+            card.querySelector(".verify-proof")
+            .addEventListener("click", async () => {
+
+                if (!isAdmin()) {
+                    notify("Administrator access required.");
+                    return;
+                }
+
+                if (
+                    !validProofURL(challenge.proofURL || "") ||
+                    challenge.proofStatus !== "Submitted"
+                ) {
+                    notify(
+                        "Submit valid proof before verifying completion."
+                    );
+                    return;
+                }
+
+                if (!confirm(
+                    "Have you opened and reviewed this proof " +
+                    "and confirmed the challenge was completed?"
+                )) {
+                    return;
+                }
+
+                const button =
+                    card.querySelector(".verify-proof");
+
+                button.disabled = true;
+
+                try {
+
+                    await updateDoc(
+                        doc(db, "challenges", item.id),
+                        {
+                            proofStatus: "Verified",
+                            status: "Completed",
+                            progress: 100,
+                            published: true
+                        }
+                    );
+
+                    notify("Challenge completion verified!");
+
+                    await loadChallenges();
+
+                } catch (error) {
+
+                    console.error(error);
+                    notify("Verification failed: " + error.message);
+
+                } finally {
+
+                    button.disabled = false;
+
+                }
+            });
+
+            // ========================================
             // SAVE CHANGES
+            // ========================================
 
             card.querySelector(".save")
             .addEventListener("click", async () => {
 
-                const newStatus =
-                    card.querySelector(".status-select").value;
+                const newStatus = statusSelect.value;
+                const newPaymentStatus = paymentSelect.value;
 
-                const newPaymentStatus =
-                    card.querySelector(".payment-status").value;
-
-                const input =
-                    card.querySelector(".progress-input");
-
-                const value = Number(input.value);
+                const rawValue = progressInput.value;
+                const value = Number(rawValue);
 
                 if (
-                    input.value.trim() === "" ||
+                    rawValue.trim() === "" ||
                     !Number.isInteger(value) ||
                     value < 0 ||
                     value > 100
@@ -946,31 +1214,34 @@ card.querySelector(".verify-proof")
                     return;
                 }
 
-                // The status controls public visibility.
+                // Completion must be verified through proof.
+                if (
+                    newStatus === "Completed" &&
+                    challenge.proofStatus !== "Verified"
+                ) {
+                    notify(
+                        "Submit and verify proof before marking Completed."
+                    );
+                    return;
+                }
+
                 const shouldPublish =
                     !["Pending", "Rejected"].includes(newStatus);
-
-                // Payment Received is an admin-entered record.
-                // It is NOT automatic payment verification.
 
                 if (
                     newPaymentStatus === "Payment Received" &&
                     paymentStatus !== "Payment Received"
                 ) {
 
-                    const verified = confirm(
+                    if (!confirm(
                         "Have you personally verified this payment " +
-                        "in your Cash App or Venmo transaction history?"
-                    );
-
-                    if (!verified) {
+                        "in your Cash App or Venmo account?"
+                    )) {
                         return;
                     }
                 }
 
-                const button =
-                    card.querySelector(".save");
-
+                const button = card.querySelector(".save");
                 button.disabled = true;
 
                 try {
@@ -985,7 +1256,7 @@ card.querySelector(".verify-proof")
                         }
                     );
 
-                    notify("Challenge updated successfully!");
+                    notify("Challenge updated!");
 
                     await loadChallenges();
 
@@ -1004,7 +1275,9 @@ card.querySelector(".verify-proof")
                 }
             });
 
-            // DELETE CHALLENGE
+            // ========================================
+            // DELETE
+            // ========================================
 
             card.querySelector(".delete")
             .addEventListener("click", async () => {
@@ -1020,9 +1293,7 @@ card.querySelector(".verify-proof")
                     return;
                 }
 
-                const button =
-                    card.querySelector(".delete");
-
+                const button = card.querySelector(".delete");
                 button.disabled = true;
 
                 try {
@@ -1031,7 +1302,7 @@ card.querySelector(".verify-proof")
                         doc(db, "challenges", item.id)
                     );
 
-                    notify("Challenge deleted.");
+                    notify("Challenge deleted!");
 
                     await loadChallenges();
 
@@ -1052,6 +1323,10 @@ card.querySelector(".verify-proof")
 
             list.appendChild(card);
         });
+
+        // ========================================
+        // DASHBOARD STATS
+        // ========================================
 
         document.getElementById("total").textContent =
             snapshot.size;
@@ -1076,9 +1351,12 @@ card.querySelector(".verify-proof")
 
         console.error(error);
 
-        list.textContent = "Unable to load challenges.";
+        list.textContent =
+            "Unable to load challenges.";
 
-        notify("Firebase error: " + error.message);
+        notify(
+            "Firebase error: " + error.message
+        );
     }
 }
 
