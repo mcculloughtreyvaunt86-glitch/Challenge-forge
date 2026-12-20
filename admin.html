@@ -12,7 +12,6 @@ href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
 rel="stylesheet">
 
 <style>
-
 * {
     box-sizing: border-box;
 }
@@ -53,7 +52,6 @@ h2 {
     border-radius: 14px;
     padding: 24px;
     margin: 25px 0;
-    box-shadow: 0 0 20px #00e5ff44;
 }
 
 .card {
@@ -76,8 +74,8 @@ label {
     font-weight: bold;
 }
 
-input, select {
-    display: block;
+input,
+select {
     width: 100%;
     padding: 12px;
     margin: 10px 0;
@@ -88,7 +86,8 @@ input, select {
     font-size: 16px;
 }
 
-button, .back {
+button,
+.btn {
     display: inline-block;
     padding: 12px 16px;
     margin: 6px 4px 6px 0;
@@ -101,12 +100,13 @@ button, .back {
     text-decoration: none;
 }
 
-button:hover, .back:hover {
+button:hover,
+.btn:hover {
     background: #00ff85;
 }
 
 button:disabled {
-    opacity: .5;
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
@@ -132,7 +132,6 @@ button:disabled {
     padding: 10px;
     border: 1px solid #00e5ff;
     border-radius: 8px;
-    color: #00e5ff;
 }
 
 .moderation {
@@ -168,9 +167,8 @@ button:disabled {
 }
 
 .proof-preview {
-    display: none;
     max-width: 100%;
-    max-height: 350px;
+    max-height: 380px;
     margin-top: 15px;
     border: 2px solid #00e5ff;
     border-radius: 10px;
@@ -178,13 +176,11 @@ button:disabled {
 
 .proof-link {
     color: #00e5ff;
-    display: inline-block;
-    margin-top: 10px;
     overflow-wrap: anywhere;
 }
 
-.upload-message {
-    color: #00ff85;
+.proof-note {
+    color: #c7d4e8;
     line-height: 1.6;
 }
 
@@ -212,7 +208,7 @@ button:disabled {
 .stats-grid {
     display: grid;
     grid-template-columns:
-        repeat(auto-fit, minmax(min(100%,160px),1fr));
+        repeat(auto-fit,minmax(min(100%,160px),1fr));
     gap: 15px;
 }
 
@@ -243,15 +239,15 @@ button:disabled {
         font-size: 13px;
     }
 }
-
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-<a class="back" href="index.html">
+<a href="index.html" class="btn">
     ⬅ RETURN HOME
 </a>
 
@@ -265,6 +261,8 @@ button:disabled {
     Checking administrator login...
 </p>
 
+<!-- LOGIN -->
+
 <section id="login" class="panel">
 
     <h2>🔐 ADMIN LOGIN</h2>
@@ -272,6 +270,7 @@ button:disabled {
     <form id="loginForm">
 
         <label for="email">Email</label>
+
         <input
             id="email"
             type="email"
@@ -279,6 +278,7 @@ button:disabled {
             required>
 
         <label for="password">Password</label>
+
         <input
             id="password"
             type="password"
@@ -292,6 +292,8 @@ button:disabled {
     </form>
 
 </section>
+
+<!-- DASHBOARD -->
 
 <section id="dashboard">
 
@@ -362,9 +364,7 @@ button:disabled {
 
 <script type="module">
 
-// ========================================
 // FIREBASE
-// ========================================
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
@@ -398,25 +398,15 @@ const firebaseConfig = {
 
 const ADMIN_UID = "0w9qDM7J41fLybghw0clFFlvJmZ2";
 
-// ========================================
-// CLOUDINARY CONFIGURATION
-// ========================================
+// GITHUB SCREENSHOT LOCATION
 
-// Replace YOUR_CLOUD_NAME with your actual Cloud Name.
-// Do not put your Cloudinary API secret here.
+const GITHUB_UPLOAD_URL =
+    "https://github.com/mcculloughtreyvaunt86-glitch/Challenge-forge/upload/main";
 
-const CLOUD_NAME = "ojpcwofz";
-
-// Use the exact name copied from Cloudinary.
-
-const UPLOAD_PRESET = "Challenge proof";
-
-// ========================================
-// INITIALIZE
-// ========================================
+const SITE_URL =
+    "https://mcculloughtreyvaunt86-glitch.github.io/Challenge-forge/";
 
 const app = initializeApp(firebaseConfig);
-
 const auth = getAuth(app);
 const db = getFirestore(app);
 
@@ -425,6 +415,8 @@ const dashboard = document.getElementById("dashboard");
 const list = document.getElementById("challengeList");
 const message = document.getElementById("message");
 const loginButton = document.getElementById("loginButton");
+
+// HELPERS
 
 function notify(text) {
     message.textContent = text;
@@ -436,16 +428,13 @@ function isAdmin() {
 }
 
 function escapeHTML(value) {
-    return String(value ?? "").replace(
-        /[&<>"']/g,
-        char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]
-    );
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 }
 
 function clampProgress(value) {
@@ -472,97 +461,15 @@ function money(value) {
 function validProofURL(value) {
     try {
         const url = new URL(value);
-        return url.protocol === "https:" &&
-               url.href.length <= 2000;
+
+        return (
+            url.protocol === "https:" &&
+            url.href.length <= 2000
+        );
     } catch {
         return false;
     }
 }
-
-// ========================================
-// LOGIN
-// ========================================
-
-document.getElementById("loginForm")
-.addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    loginButton.disabled = true;
-    notify("Signing in...");
-
-    try {
-        const credential = await signInWithEmailAndPassword(
-            auth,
-            document.getElementById("email").value.trim(),
-            document.getElementById("password").value
-        );
-
-        if (credential.user.uid !== ADMIN_UID) {
-            await signOut(auth);
-            notify("This account does not have admin access.");
-            return;
-        }
-
-        document.getElementById("password").value = "";
-
-    } catch (error) {
-        console.error(error);
-        notify("Login failed: " + error.code);
-
-    } finally {
-        loginButton.disabled = false;
-    }
-});
-
-onAuthStateChanged(auth, async user => {
-
-    if (user && user.uid === ADMIN_UID) {
-        login.style.display = "none";
-        dashboard.style.display = "block";
-
-        notify("");
-        await loadChallenges();
-
-    } else {
-        dashboard.style.display = "none";
-        login.style.display = "block";
-
-        if (user) {
-            notify("This account is not an administrator.");
-        } else if (
-            message.textContent ===
-            "Checking administrator login..."
-        ) {
-            notify("");
-        }
-    }
-
-}, error => {
-    console.error(error);
-    login.style.display = "block";
-    dashboard.style.display = "none";
-    notify("Authentication error: " + error.message);
-});
-
-document.getElementById("logout")
-.addEventListener("click", async () => {
-
-    try {
-        await signOut(auth);
-        notify("Logged out.");
-
-    } catch (error) {
-        notify("Logout failed: " + error.message);
-    }
-});
-
-document.getElementById("refresh")
-.addEventListener("click", loadChallenges);
-
-// ========================================
-// AUTOMATIC MODERATION
-// ========================================
 
 function checkChallenge(challenge) {
 
@@ -607,84 +514,85 @@ function checkChallenge(challenge) {
         };
 }
 
-// ========================================
-// CLOUDINARY IMAGE UPLOAD
-// ========================================
+// LOGIN
 
-async function uploadImage(file) {
+document.getElementById("loginForm")
+.addEventListener("submit", async event => {
 
-    const allowed = [
-        "image/png",
-        "image/jpeg",
-        "image/webp"
-    ];
+    event.preventDefault();
 
-    if (!allowed.includes(file.type)) {
-        throw new Error(
-            "Only PNG, JPG and WebP screenshots are supported."
+    loginButton.disabled = true;
+    notify("Signing in...");
+
+    try {
+        const credential = await signInWithEmailAndPassword(
+            auth,
+            document.getElementById("email").value.trim(),
+            document.getElementById("password").value
         );
-    }
 
-    if (file.size > 5 * 1024 * 1024) {
-        throw new Error(
-            "Screenshot must be smaller than 5 MB."
-        );
-    }
-
-    if (
-        !CLOUD_NAME ||
-        CLOUD_NAME === "YOUR_CLOUD_NAME"
-    ) {
-        throw new Error(
-            "Add your Cloudinary Cloud Name first."
-        );
-    }
-
-    const formData = new FormData();
-
-    formData.append("file", file);
-
-    formData.append(
-        "upload_preset",
-        UPLOAD_PRESET
-    );
-
-    const response = await fetch(
-        `https://api.cloudinary.com/v1_1/${
-            encodeURIComponent(CLOUD_NAME)
-        }/image/upload`,
-        {
-            method: "POST",
-            body: formData
+        if (credential.user.uid !== ADMIN_UID) {
+            await signOut(auth);
+            notify("This account does not have admin access.");
+            return;
         }
-    );
 
-    const result = await response.json();
+        document.getElementById("password").value = "";
 
-    if (!response.ok) {
-        throw new Error(
-            result.error?.message ||
-            "Image upload failed."
-        );
+    } catch (error) {
+        console.error(error);
+        notify("Login failed: " + error.code);
+    } finally {
+        loginButton.disabled = false;
     }
+});
 
-    const url = new URL(result.secure_url);
+onAuthStateChanged(auth, async user => {
 
-    if (
-        url.protocol !== "https:" ||
-        url.hostname !== "res.cloudinary.com"
-    ) {
-        throw new Error(
-            "Cloudinary returned an invalid image URL."
-        );
+    if (user && user.uid === ADMIN_UID) {
+
+        login.style.display = "none";
+        dashboard.style.display = "block";
+
+        notify("");
+        await loadChallenges();
+
+    } else {
+
+        dashboard.style.display = "none";
+        login.style.display = "block";
+
+        if (user) {
+            notify("This account is not an administrator.");
+        } else if (
+            message.textContent ===
+            "Checking administrator login..."
+        ) {
+            notify("");
+        }
     }
+}, error => {
+    console.error(error);
+    login.style.display = "block";
+    dashboard.style.display = "none";
+    notify("Authentication error: " + error.message);
+});
 
-    return url.href;
-}
+document.getElementById("logout")
+.addEventListener("click", async () => {
 
-// ========================================
-// LOAD CHALLENGES
-// ========================================
+    try {
+        await signOut(auth);
+        notify("Logged out.");
+    } catch (error) {
+        notify("Logout failed: " + error.message);
+    }
+});
+
+document.getElementById("refresh")
+.addEventListener("click", loadChallenges);
+
+// CHALLENGE MANAGEMENT
 
 async function loadChallenges() {
 
@@ -756,19 +664,14 @@ async function loadChallenges() {
             card.innerHTML = `
 
                 <div class="moderation ${
-                    moderation.result === "REVIEW"
-                        ? "review" : ""
+                    moderation.result === "REVIEW" ? "review" : ""
                 }">
-
                     <strong>
                         🤖 AUTO-MODERATION:
                         ${escapeHTML(moderation.result)}
                     </strong>
 
-                    <p>
-                        ${escapeHTML(moderation.reason)}
-                    </p>
-
+                    <p>${escapeHTML(moderation.reason)}</p>
                 </div>
 
                 <h3>${escapeHTML(challenge.title)}</h3>
@@ -814,9 +717,7 @@ async function loadChallenges() {
 
                 <select class="status-select">
                     ${statusOptions.map(option =>
-                        `<option value="${option}">
-                            ${option}
-                        </option>`
+                        `<option value="${option}">${option}</option>`
                     ).join("")}
                 </select>
 
@@ -824,9 +725,7 @@ async function loadChallenges() {
 
                 <select class="payment-status">
                     ${paymentOptions.map(option =>
-                        `<option value="${option}">
-                            ${option}
-                        </option>`
+                        `<option value="${option}">${option}</option>`
                     ).join("")}
                 </select>
 
@@ -844,21 +743,21 @@ async function loadChallenges() {
 
                     <h3>📸 COMPLETION PROOF</h3>
 
-                    <label>Choose Screenshot</label>
-
-                    <input
-                        class="proof-file"
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp">
-
-                    <img
-                        class="proof-preview"
-                        alt="Screenshot preview">
-
-                    <p
-                        class="upload-message"
-                        aria-live="polite">
+                    <p class="proof-note">
+                        Upload your screenshot to GitHub,
+                        then paste its public image URL below.
+                        Image files are not uploaded directly
+                        through this dashboard.
                     </p>
+
+                    <a
+                        class="btn github-upload"
+                        href="${GITHUB_UPLOAD_URL}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        ⬆️ UPLOAD SCREENSHOT TO GITHUB
+                    </a>
 
                     <label>Proof Type</label>
 
@@ -867,12 +766,20 @@ async function loadChallenges() {
                         <option value="video">Video</option>
                     </select>
 
-                    <label>Or Paste Screenshot / Video URL</label>
+                    <label>Screenshot or Video URL</label>
 
                     <input
                         class="proof-url"
                         type="url"
-                        placeholder="https://example.com/proof">
+                        placeholder="${SITE_URL}screenshot.png">
+
+                    <button
+                        class="preview-proof"
+                        type="button">
+                        👀 PREVIEW PROOF
+                    </button>
+
+                    <div class="proof-preview-area"></div>
 
                     <p class="proof-state">
                         Proof Status:
@@ -899,24 +806,16 @@ async function loadChallenges() {
 
                 <div class="actions">
 
-                    <button
-                        class="save"
-                        type="button">
+                    <button class="save" type="button">
                         SAVE CHANGES
                     </button>
 
-                    <button
-                        class="delete danger"
-                        type="button">
+                    <button class="delete danger" type="button">
                         DELETE
                     </button>
 
                 </div>
             `;
-
-            // ========================================
-            // ELEMENTS
-            // ========================================
 
             const statusSelect =
                 card.querySelector(".status-select");
@@ -927,20 +826,14 @@ async function loadChallenges() {
             const progressInput =
                 card.querySelector(".progress-input");
 
-            const proofFile =
-                card.querySelector(".proof-file");
-
-            const proofPreview =
-                card.querySelector(".proof-preview");
-
             const proofURL =
                 card.querySelector(".proof-url");
 
             const proofType =
                 card.querySelector(".proof-type");
 
-            const uploadMessage =
-                card.querySelector(".upload-message");
+            const previewArea =
+                card.querySelector(".proof-preview-area");
 
             const existingProof =
                 card.querySelector(".existing-proof");
@@ -954,9 +847,57 @@ async function loadChallenges() {
                 challenge.proofType === "video"
                     ? "video" : "image";
 
-            // ========================================
-            // EXISTING PROOF LINK
-            // ========================================
+            function showProofPreview(urlValue, type) {
+
+                previewArea.replaceChildren();
+
+                if (!validProofURL(urlValue)) {
+                    notify("Enter a valid HTTPS proof URL.");
+                    return;
+                }
+
+                const url = new URL(urlValue);
+
+                const link = document.createElement("a");
+
+                link.href = url.href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.className = "proof-link";
+
+                if (type === "image") {
+
+                    const image = document.createElement("img");
+
+                    image.src = url.href;
+                    image.alt = "Gaming completion screenshot";
+                    image.className = "proof-preview";
+
+                    image.onerror = () => {
+                        previewArea.textContent =
+                            "Image could not be previewed. Check the URL.";
+                    };
+
+                    link.appendChild(image);
+                    previewArea.appendChild(link);
+
+                    const hint = document.createElement("p");
+                    hint.className = "proof-note";
+                    hint.textContent =
+                        "Click or tap the image to view it in full.";
+
+                    previewArea.appendChild(hint);
+
+                } else {
+
+                    link.textContent =
+                        "▶ OPEN COMPLETION VIDEO";
+
+                    previewArea.appendChild(link);
+                }
+            }
+
+            // CURRENT PROOF
 
             if (validProofURL(challenge.proofURL || "")) {
 
@@ -971,69 +912,32 @@ async function loadChallenges() {
                 existingProof.appendChild(link);
             }
 
-            // ========================================
-            // PICTURE PREVIEW
-            // ========================================
+            // PREVIEW
 
-            let previewObjectURL = null;
+            card.querySelector(".preview-proof")
+            .addEventListener("click", () => {
 
-            proofFile.addEventListener("change", () => {
-
-                if (previewObjectURL) {
-                    URL.revokeObjectURL(previewObjectURL);
-                    previewObjectURL = null;
-                }
-
-                proofPreview.style.display = "none";
-                proofPreview.removeAttribute("src");
-
-                const file = proofFile.files[0];
-
-                if (!file) {
-                    uploadMessage.textContent = "";
-                    return;
-                }
-
-                if (![
-                    "image/png",
-                    "image/jpeg",
-                    "image/webp"
-                ].includes(file.type)) {
-
-                    uploadMessage.textContent =
-                        "Only PNG, JPG and WebP pictures are supported.";
-
-                    proofFile.value = "";
-                    return;
-                }
-
-                if (file.size > 5 * 1024 * 1024) {
-
-                    uploadMessage.textContent =
-                        "Screenshot must be under 5 MB.";
-
-                    proofFile.value = "";
-                    return;
-                }
-
-                previewObjectURL = URL.createObjectURL(file);
-
-                proofPreview.src = previewObjectURL;
-                proofPreview.style.display = "block";
-
-                uploadMessage.textContent =
-                    "Screenshot ready. Click Submit Proof.";
+                showProofPreview(
+                    proofURL.value.trim(),
+                    proofType.value
+                );
             });
 
-            // ========================================
             // SUBMIT PROOF
-            // ========================================
 
             card.querySelector(".submit-proof")
             .addEventListener("click", async () => {
 
                 if (!isAdmin()) {
                     notify("Administrator access required.");
+                    return;
+                }
+
+                const url = proofURL.value.trim();
+                const type = proofType.value;
+
+                if (!validProofURL(url)) {
+                    notify("Enter a valid HTTPS proof URL.");
                     return;
                 }
 
@@ -1044,65 +948,32 @@ async function loadChallenges() {
 
                 try {
 
-                    let finalURL;
-                    let finalType;
-
-                    const file = proofFile.files[0];
-
-                    if (file) {
-
-                        uploadMessage.textContent =
-                            "Uploading screenshot...";
-
-                        finalURL = await uploadImage(file);
-                        finalType = "image";
-
-                    } else {
-
-                        finalURL = proofURL.value.trim();
-                        finalType = proofType.value;
-
-                        if (!validProofURL(finalURL)) {
-                            throw new Error(
-                                "Choose a picture or enter a valid HTTPS URL."
-                            );
-                        }
-                    }
+                    const newStatus =
+                        status === "Completed"
+                            ? "In Progress"
+                            : status;
 
                     await updateDoc(
                         doc(db, "challenges", item.id),
                         {
-                            proofURL: finalURL,
-                            proofType: finalType,
+                            proofURL: url,
+                            proofType: type,
                             proofStatus: "Submitted",
 
-                            // New proof requires review.
-                            status: status === "Completed"
-                                ? "In Progress"
-                                : status,
+                            status: newStatus,
 
-                            progress: status === "Completed"
-                                ? 0
-                                : progress,
+                            progress:
+                                status === "Completed"
+                                    ? 0
+                                    : progress,
 
                             published:
-                                !["Pending", "Rejected"].includes(
-                                    status === "Completed"
-                                        ? "In Progress"
-                                        : status
-                                )
+                                !["Pending", "Rejected"]
+                                    .includes(newStatus)
                         }
                     );
 
-                    notify("Completion proof submitted!");
-
-                    uploadMessage.textContent =
-                        "Proof saved successfully.";
-
-                    if (previewObjectURL) {
-                        URL.revokeObjectURL(previewObjectURL);
-                        previewObjectURL = null;
-                    }
+                    notify("Completion proof saved!");
 
                     await loadChallenges();
 
@@ -1110,10 +981,10 @@ async function loadChallenges() {
 
                     console.error(error);
 
-                    uploadMessage.textContent =
-                        "Upload failed: " + error.message;
-
-                    notify("Proof submission failed.");
+                    notify(
+                        "Proof submission failed: " +
+                        error.message
+                    );
 
                 } finally {
 
@@ -1122,9 +993,7 @@ async function loadChallenges() {
                 }
             });
 
-            // ========================================
             // VERIFY COMPLETION
-            // ========================================
 
             card.querySelector(".verify-proof")
             .addEventListener("click", async () => {
@@ -1145,8 +1014,8 @@ async function loadChallenges() {
                 }
 
                 if (!confirm(
-                    "Have you opened and reviewed this proof " +
-                    "and confirmed the challenge was completed?"
+                    "Have you opened and reviewed the proof " +
+                    "and confirmed the challenge requirements?"
                 )) {
                     return;
                 }
@@ -1168,14 +1037,17 @@ async function loadChallenges() {
                         }
                     );
 
-                    notify("Challenge completion verified!");
+                    notify("Completion verified!");
 
                     await loadChallenges();
 
                 } catch (error) {
 
                     console.error(error);
-                    notify("Verification failed: " + error.message);
+
+                    notify(
+                        "Verification failed: " + error.message
+                    );
 
                 } finally {
 
@@ -1184,9 +1056,7 @@ async function loadChallenges() {
                 }
             });
 
-            // ========================================
-            // SAVE CHANGES
-            // ========================================
+            // SAVE CHALLENGE
 
             card.querySelector(".save")
             .addEventListener("click", async () => {
@@ -1203,9 +1073,7 @@ async function loadChallenges() {
                     value < 0 ||
                     value > 100
                 ) {
-                    notify(
-                        "Progress must be a whole number from 0 to 100."
-                    );
+                    notify("Progress must be between 0 and 100.");
                     return;
                 }
 
@@ -1214,34 +1082,31 @@ async function loadChallenges() {
                     return;
                 }
 
-                // Completion must be verified through proof.
                 if (
                     newStatus === "Completed" &&
                     challenge.proofStatus !== "Verified"
                 ) {
                     notify(
-                        "Submit and verify proof before marking Completed."
+                        "Verify completion proof before marking Completed."
                     );
                     return;
                 }
-
-                const shouldPublish =
-                    !["Pending", "Rejected"].includes(newStatus);
 
                 if (
                     newPaymentStatus === "Payment Received" &&
                     paymentStatus !== "Payment Received"
                 ) {
-
                     if (!confirm(
-                        "Have you personally verified this payment " +
-                        "in your Cash App or Venmo account?"
+                        "Have you verified the payment in " +
+                        "your Cash App or Venmo account?"
                     )) {
                         return;
                     }
                 }
 
-                const button = card.querySelector(".save");
+                const button =
+                    card.querySelector(".save");
+
                 button.disabled = true;
 
                 try {
@@ -1251,7 +1116,11 @@ async function loadChallenges() {
                         {
                             status: newStatus,
                             progress: value,
-                            published: shouldPublish,
+
+                            published:
+                                !["Pending", "Rejected"]
+                                    .includes(newStatus),
+
                             paymentStatus: newPaymentStatus
                         }
                     );
@@ -1275,9 +1144,7 @@ async function loadChallenges() {
                 }
             });
 
-            // ========================================
             // DELETE
-            // ========================================
 
             card.querySelector(".delete")
             .addEventListener("click", async () => {
@@ -1293,7 +1160,9 @@ async function loadChallenges() {
                     return;
                 }
 
-                const button = card.querySelector(".delete");
+                const button =
+                    card.querySelector(".delete");
+
                 button.disabled = true;
 
                 try {
@@ -1324,10 +1193,6 @@ async function loadChallenges() {
             list.appendChild(card);
         });
 
-        // ========================================
-        // DASHBOARD STATS
-        // ========================================
-
         document.getElementById("total").textContent =
             snapshot.size;
 
@@ -1351,12 +1216,9 @@ async function loadChallenges() {
 
         console.error(error);
 
-        list.textContent =
-            "Unable to load challenges.";
+        list.textContent = "Unable to load challenges.";
 
-        notify(
-            "Firebase error: " + error.message
-        );
+        notify("Firebase error: " + error.message);
     }
 }
 
