@@ -229,6 +229,72 @@ async function loadChallenge() {
 
         const challenge = challengeSnap.data();
 
+// =====================================
+// PREPARE COMPLETION PROOF
+// =====================================
+
+function safeProofURL(value) {
+    try {
+        const url = new URL(String(value || ""));
+
+        if (url.protocol !== "https:") {
+            return "";
+        }
+
+        return url.href;
+    } catch {
+        return "";
+    }
+}
+
+const proofURL = safeProofURL(challenge.proofURL);
+
+const proofStatus =
+    challenge.proofStatus || "Not Submitted";
+
+let proofHTML = `
+    <p>No completion proof available yet.</p>
+`;
+
+if (proofURL && challenge.proofType === "image") {
+
+    proofHTML = `
+        <a
+            href="${escapeHTML(proofURL)}"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+                src="${escapeHTML(proofURL)}"
+                alt="Gaming challenge completion proof"
+                style="
+                    width:100%;
+                    max-width:500px;
+                    border:3px solid #00e5ff;
+                    border-radius:12px;
+                    cursor:zoom-in;
+                ">
+
+        </a>
+
+        <p>🔍 Click or tap the screenshot to view it in full.</p>
+    `;
+
+} else if (proofURL && challenge.proofType === "video") {
+
+    proofHTML = `
+        <a
+            href="${escapeHTML(proofURL)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color:#ffe600">
+
+            ▶ WATCH COMPLETION VIDEO
+
+        </a>
+    `;
+}
+        
         // Only show published challenges publicly.
 
         if (challenge.published !== true) {
@@ -318,6 +384,19 @@ async function loadChallenge() {
                 </div>
 
             </div>
+
+<h2 style="color:#00ff85">
+    🏆 COMPLETION EVIDENCE
+</h2>
+
+<p>
+    Verification Status:
+    ${escapeHTML(proofStatus)}
+</p>
+
+<div class="proof-container">
+    ${proofHTML}
+</div>
 
             <p style="color:#ffe600">
                 PLAYER: THE CHALLENGED
