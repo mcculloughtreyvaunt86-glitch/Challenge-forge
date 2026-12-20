@@ -736,6 +736,35 @@ async function loadChallenges() {
                     step="1"
                     value="${progress}">
 
+<h3>📸 COMPLETION PROOF</h3>
+
+<label>Proof Type</label>
+
+<select class="proof-type">
+    <option value="image">Screenshot</option>
+    <option value="video">Video</option>
+</select>
+
+<label>Screenshot or Video URL</label>
+
+<input
+    type="url"
+    class="proof-url"
+    placeholder="https://example.com/proof"
+    value="">
+
+<p class="proof-state">
+    Proof Status: ${escapeHTML(challenge.proofStatus || "Not Submitted")}
+</p>
+
+<button type="button" class="submit-proof">
+    📸 SUBMIT PROOF
+</button>
+
+<button type="button" class="verify-proof">
+    ✅ VERIFY COMPLETION
+</button>
+
                 <div class="actions">
 
                     <button type="button" class="save">
@@ -749,12 +778,141 @@ async function loadChallenges() {
                 </div>
             `;
 
+const proofType = card.querySelector(".proof-type");
+const proofURL = card.querySelector(".proof-url");
+
+proofURL.value = challenge.proofURL || "";
+
+proofType.value =
+    challenge.proofType === "video" ? "video" : "image";
+            
             card.querySelector(".status-select").value =
                 status;
 
             card.querySelector(".payment-status").value =
                 paymentStatus;
 
+// =====================================
+// COMPLETION PROOF
+// =====================================
+
+function validProofURL(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
+card.querySelector(".submit-proof")
+.addEventListener("click", async () => {
+
+    if (!isAdmin()) {
+        notify("Administrator access required.");
+        return;
+    }
+
+    const url = proofURL.value.trim();
+    const type = proofType.value;
+
+    if (!validProofURL(url) || url.length > 2000) {
+        notify("Enter a valid HTTPS proof link.");
+        return;
+    }
+
+    const button = card.querySelector(".submit-proof");
+    button.disabled = true;
+
+    try {
+
+        await updateDoc(
+            doc(db, "challenges", item.id),
+            {
+                proofURL: url,
+                proofType: type,
+                proofStatus: "Submitted"
+            }
+        );
+
+        notify("Completion proof submitted!");
+
+        await loadChallenges();
+
+    } catch (error) {
+
+        console.error(error);
+        notify("Proof submission failed: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+});
+
+// =====================================
+// VERIFY COMPLETION
+// =====================================
+
+card.querySelector(".verify-proof")
+.addEventListener("click", async () => {
+
+    if (!isAdmin()) {
+        notify("Administrator access required.");
+        return;
+    }
+
+    const url = String(challenge.proofURL || "");
+
+    if (
+        !validProofURL(url) ||
+        challenge.proofStatus !== "Submitted"
+    ) {
+        notify("Submit valid proof before verifying completion.");
+        return;
+    }
+
+    if (!confirm(
+        "Have you opened and reviewed the proof and confirmed that all challenge requirements were met?"
+    )) {
+        return;
+    }
+
+    const button = card.querySelector(".verify-proof");
+    button.disabled = true;
+
+    try {
+
+        await updateDoc(
+            doc(db, "challenges", item.id),
+            {
+                proofStatus: "Verified",
+                status: "Completed",
+                progress: 100,
+                published: true
+            }
+        );
+
+        notify("Challenge completion verified!");
+
+        await loadChallenges();
+
+    } catch (error) {
+
+        console.error(error);
+
+        notify(
+            "Verification failed: " + error.message
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+});
+            
             // SAVE CHANGES
 
             card.querySelector(".save")
